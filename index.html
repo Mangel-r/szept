@@ -444,7 +444,9 @@ a.blog-hero-link:hover{background:#e5c98a16}
 .szept-emoji-grid button:hover,.szept-emoji-grid button:focus-visible{background:#e5c98a22;border-color:#e5c98a;outline:1px solid #e5c98a}
 .szept-emoji-status{display:block;color:#f0d7a0;font-size:12px}.szept-emoji-status:empty{display:none}
 </style>
-</head>
+<style id="szept-author-style">
+.szept-author-link{background:none;border:0;color:#e5c98a;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:3px 0;cursor:pointer;text-align:left;overflow-wrap:anywhere;min-width:0}.szept-author-link:hover{color:#fff}.szept-follow-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff20}#authorFollow[hidden],#authorMore[hidden]{display:none!important}#authorName{overflow-wrap:anywhere}#author-page .card-actions{flex-wrap:wrap}#authorSearch{width:100%;max-width:520px}
+</style></head>
 <body>
 <header>
  <div class="shell topbar">
@@ -525,11 +527,17 @@ a.blog-hero-link:hover{background:#e5c98a16}
  </section>
  <section id="library" class="page">
   <div class="section-head"><div><div class="eyebrow">Odkrywaj bez pośpiechu</div><h2>Czytelnia</h2><p class="sub">Wybierz emocję i znajdź słowa bliskie Twojemu nastrojowi.</p></div></div>
-  <div class="filterbar" id="filters"></div>
+  <div class="field"><label for="authorSearch">Szukaj w Czytelni</label><input id="authorSearch" type="search" placeholder="Tytuł, pseudonim lub fragment wiersza…" autocomplete="off"></div>
+   <div class="filterbar" id="filters"></div>
   <div id="poemList" class="grid"></div>
  </section>
 
- <section id="write" class="page">
+ <section id="author-page" class="page" aria-labelledby="authorName">
+   <button type="button" class="soft" id="authorBack">← Wróć do Czytelni</button>
+   <div class="card" style="margin:20px 0"><div class="eyebrow">Literacka przestrzeń autora</div><h2 id="authorName">Profil autora</h2><p id="authorInfo" class="sub"></p><button class="primary" type="button" id="authorFollow" hidden>＋ Obserwuj autora</button><p class="hint" id="authorStatus" role="status"></p></div>
+   <div id="authorPoems" class="grid"></div><button type="button" class="soft" id="authorMore" style="margin-top:20px" hidden>Wczytaj kolejne wiersze</button>
+  </section>
+  <section id="write" class="page">
   <div class="form-card card">
    <div class="eyebrow">Daj myślom płynąć</div><h2>Napisz wiersz</h2><p class="sub">Nie musi być idealny. Wystarczy, że będzie Twój.</p>
   <form id="poemForm">
@@ -579,14 +587,15 @@ a.blog-hero-link:hover{background:#e5c98a16}
    <div class="field"><label for="nickname">Pseudonim autora</label><input id="nickname" maxlength="32" placeholder="Jak mamy Cię nazywać?"></div>
    <div class="field"><label for="bio">Kilka słów o Tobie</label><textarea id="bio" style="min-height:90px" maxlength="240" placeholder="Lubię pisać o..."></textarea></div>
        <button class="primary" onclick="saveProfile()">Zapisz profil</button>
-    <div id="notifyPrefs" class="card" style="margin:20px 0;background:#0b1529" hidden><h3 id="notifyPrefsHeading" tabindex="-1">Powiadomienia</h3><p class="hint">Wybierz, o czym chcesz otrzymywać powiadomienia.</p><label><input type="checkbox" data-pref="poems" checked>Nowe wiersze w Czytelni</label><label><input type="checkbox" data-pref="likes" checked>Serduszka pod moimi wierszami</label><label><input type="checkbox" data-pref="messages" checked>Prywatne szepty</label><label><input type="checkbox" data-pref="bottles" checked>Otrzymane i otwarte butelki</label><p class="hint" id="notifyPrefStatus" role="status"></p></div>
+    <div id="notifyPrefs" class="card" style="margin:20px 0;background:#0b1529" hidden><h3 id="notifyPrefsHeading" tabindex="-1">Powiadomienia</h3><p class="hint">Wybierz, o czym chcesz otrzymywać powiadomienia.</p><label><input type="checkbox" data-pref="poems" checked>Nowe wiersze w Czytelni</label><label><input type="checkbox" data-pref="followed" checked>Nowe wiersze obserwowanych autorów</label><label><input type="checkbox" data-pref="likes" checked>Serduszka pod moimi wierszami</label><label><input type="checkbox" data-pref="messages" checked>Prywatne szepty</label><label><input type="checkbox" data-pref="bottles" checked>Otrzymane i otwarte butelki</label><p class="hint" id="notifyPrefStatus" role="status"></p></div>
    <div class="profile-stat"><button type="button" class="stat" onclick="jumpToSzeptSection('myPublishedSection')"><strong id="myCount">0</strong><span class="hint">Moje wiersze</span></button><button type="button" class="stat" onclick="jumpToSzeptSection('savedSection')"><strong id="savedCount">0</strong><span class="hint">Zapisane</span></button><button type="button" class="stat" onclick="showPage('bottle','sentBottlesSection')"><strong id="bottleCount">0</strong><span class="hint">Butelki</span></button></div>
    <div class="card" style="margin:24px 0;background:#0b1529;border:1px solid #35415d">
     <h3 id="myPublishedSection" tabindex="-1">Moje opublikowane wiersze ✍️</h3>
     <p class="hint">Tutaj zmienisz podpis „Anonim” na swój pseudonim. Tylko Ty możesz zmieniać podpisy swoich wierszy.</p>
     <div id="myPublishedPoems" aria-live="polite">Wczytywanie wierszy…</div>
    </div>
-   <div class="notice" id="accountSyncNotice">Sprawdzam konto…</div>
+   <div class="card" style="margin:24px 0;background:#0b1529;border:1px solid #35415d"><h3>Obserwowani autorzy</h3><p class="hint">Twoja prywatna lista ulubionych autorów.</p><div id="followedAuthors" aria-live="polite">Wczytywanie…</div></div>
+    <div class="notice" id="accountSyncNotice">Sprawdzam konto…</div>
     <button class="soft" id="importLocalAccountBtn" hidden onclick="importLocalAccount()">Przenieś dane z tego urządzenia na konto</button>
     <style>#importLocalAccountBtn[hidden]{display:none!important}</style>
    <button class="ghost danger" onclick="clearData()">Usuń lokalne dane SZEPT</button>
@@ -627,17 +636,17 @@ function allPoems(){return [...sharedPoems,...state.poems.filter(p=>!['Kiedy mia
 function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function jumpToSzeptSection(id){const target=document.getElementById(id);if(!target)return;target.focus({preventScroll:true});const header=document.querySelector('header');const offset=header?header.getBoundingClientRect().bottom:0;window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset-16),behavior:'smooth'});}
-function showPage(id,target){if(id==='saved'){id='profile';target='savedSection';}if(id==='moderation'&&!szeptCzyAdmin){toast('Panel dostępny tylko dla administratora.');return;}if(id==='moderation')pokazOczekujaceWiersze();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='pokoj-szeptow')odswiezPokojSzeptow();if(id==='muzyczny-pokoj' && window.odswiezMuzycznyPokoj)window.odswiezMuzycznyPokoj();if(id==='library'){renderLibrary();window.szeptLibraryRefresh=refreshSharedPoems();}if(id==='profile'){renderProfile();renderSaved();loadMyPublishedPoems();refreshAccount();}if(id==='bottle'){renderBottleSelect();window.szeptBottleRefresh=Promise.all([loadReceivedBottles(),loadSentBottles()]);}if(target){jumpToSzeptSection(target);}else{window.scrollTo({top:0,behavior:'smooth'});}}
+function showPage(id,target){if(id==='saved'){id='profile';target='savedSection';}if(id==='moderation'&&!szeptCzyAdmin){toast('Panel dostępny tylko dla administratora.');return;}if(id==='moderation')pokazOczekujaceWiersze();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='pokoj-szeptow')odswiezPokojSzeptow();if(id==='muzyczny-pokoj' && window.odswiezMuzycznyPokoj)window.odswiezMuzycznyPokoj();if(id==='library'){renderLibrary();window.szeptLibraryRefresh=refreshSharedPoems();}if(id==='profile'){renderProfile();renderSaved();loadMyPublishedPoems();refreshAccount();window.szeptRefreshFollowed?.();}if(id==='bottle'){renderBottleSelect();window.szeptBottleRefresh=Promise.all([loadReceivedBottles(),loadSentBottles()]);}if(target){jumpToSzeptSection(target);}else{window.scrollTo({top:0,behavior:'smooth'});}}
 document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
 function poemCard(p){
  const own=!!p.local, saved=savedIds().includes(p.id);
  const emotion=String(p.emotion||'').trim();
  const emotionBadge=emotion?`<div><span class="tag">${escapeHTML(emotion)}</span></div>`:'';
- return `<article class="card poem-card" data-notify-poem="${escapeHTML(p.id)}">${emotionBadge}<h3 class="poem-title">${escapeHTML(p.title||'Bez tytułu')}</h3><div class="poem-excerpt">${escapeHTML(p.body||'')}</div><div class="meta"><span>✦ ${escapeHTML(p.author||'Anonim')}</span><span>${p.demo?'Przykładowy tekst':p.local?'Tylko na tym urządzeniu':'Opublikowany'}</span></div><div class="card-actions"><button class="soft" onclick="toggleSave('${p.id}')">${saved?'Zapisano ♥':'Zapisz ♡'}</button>${!p.local&&!p.demo&&/^s[0-9]+$/.test(p.id)?`<button type="button" class="szept-like" data-poem-like="${p.id.slice(1)}" aria-label="Zostaw serce" onclick="szeptLike(this)"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.5C-2 6 6 0 12 6c6-6 14 0 8.5 6.5Z"/></svg> <span>…</span></button>`:''}${own?`<button class="soft" onclick="deletePoem('${p.id}')">Usuń</button>`:''}</div></article>`;
+ return `<article class="card poem-card" data-notify-poem="${escapeHTML(p.id)}">${emotionBadge}<h3 class="poem-title">${escapeHTML(p.title||'Bez tytułu')}</h3><div class="poem-excerpt">${escapeHTML(p.body||'')}</div><div class="meta">${!p.local&&!p.demo&&/^s[0-9]+$/.test(p.id)&&String(p.author||'').trim()&&String(p.author).trim().toLowerCase()!=='anonim'?`<button type="button" class="szept-author-link" onclick="szeptOpenAuthor('${p.id.slice(1)}')" title="Zobacz profil autora">✦ ${escapeHTML(p.author)}</button>`:`<span>✦ ${escapeHTML(p.author||'Anonim')}</span>`}<span>${p.demo?'Przykładowy tekst':p.local?'Tylko na tym urządzeniu':'Opublikowany'}</span></div><div class="card-actions"><button class="soft" onclick="toggleSave('${p.id}')">${saved?'Zapisano ♥':'Zapisz ♡'}</button>${!p.local&&!p.demo&&/^s[0-9]+$/.test(p.id)?`<button type="button" class="szept-like" data-poem-like="${p.id.slice(1)}" aria-label="Zostaw serce" onclick="szeptLike(this)"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21 3.5 12.5C-2 6 6 0 12 6c6-6 14 0 8.5 6.5Z"/></svg> <span>…</span></button>`:''}${own?`<button class="soft" onclick="deletePoem('${p.id}')">Usuń</button>`:''}</div></article>`;
 }
 function renderHome(){document.getElementById('homePoems').innerHTML=allPoems().slice(0,3).map(poemCard).join('')}
 const emotions=['Wszystkie','Miłość','Tęsknota','Samotność','Nadzieja','Smutek','Szczęście','Rozstanie','Nowy początek'];
-function renderLibrary(){document.getElementById('filters').innerHTML=emotions.map(e=>`<button class="${activeFilter===e?'active':''}" onclick="setFilter('${e}')">${e}</button>`).join('');let list=allPoems().filter(p=>activeFilter==='Wszystkie'||p.emotion===activeFilter);document.getElementById('poemList').innerHTML=(sharedLoadError?'<div class="notice" style="grid-column:1/-1">Nie udało się pobrać wspólnych wierszy. Sprawdź połączenie i odśwież stronę.</div>':'')+(list.length?list.map(poemCard).join(''):'<div class="empty" style="grid-column:1/-1">Nie ma jeszcze wierszy w tej kategorii. Może napiszesz pierwszy?</div>')}
+function renderLibrary(){document.getElementById('filters').innerHTML=emotions.map(e=>`<button class="${activeFilter===e?'active':''}" onclick="setFilter('${e}')">${e}</button>`).join('');const q=(document.getElementById('authorSearch')?.value||'').trim().toLocaleLowerCase('pl');let list=allPoems().filter(p=>(activeFilter==='Wszystkie'||p.emotion===activeFilter)&&(!q||[p.title,p.author,p.body].some(v=>String(v||'').toLocaleLowerCase('pl').includes(q))));document.getElementById('poemList').innerHTML=(sharedLoadError?'<div class="notice" style="grid-column:1/-1">Nie udało się pobrać wspólnych wierszy. Sprawdź połączenie i odśwież stronę.</div>':'')+(list.length?list.map(poemCard).join(''):'<div class="empty" style="grid-column:1/-1">Nie znaleziono wierszy pasujących do wyboru.</div>');window.szeptRenderAuthorCards?.();}
 function setFilter(e){activeFilter=e;renderLibrary()}
 function toggleSave(id){if(!accountSessionKnown){toast('Sprawdzam konto…');return;}if(accountId&&isSharedId(id)){toggleAccountSave(id);return;}state.saved=state.saved.includes(id)?state.saved.filter(x=>x!==id):[...state.saved,id];persist();renderHome();renderLibrary();renderSaved();renderAccountCounts();toast(state.saved.includes(id)?'Dodano do biblioteczki':'Usunięto z biblioteczki')}
 function renderSaved(){let list=[...new Map([...accountPoems,...allPoems()].map(p=>[p.id,p])).values()].filter(p=>savedIds().includes(p.id));document.getElementById('savedList').innerHTML=list.length?list.map(poemCard).join(''):'<div class="empty" style="grid-column:1/-1">Twoja biblioteczka jest jeszcze pusta. Zapisz wiersz, który chcesz zachować.</div>'}
@@ -862,7 +871,7 @@ async function toggleAccountSave(id){
   if(result.error)throw result.error;
   if(gen!==accountGeneration)return;
   accountSaved=removing?accountSaved.filter(x=>x!==id):[...new Set([...accountSaved,id])];
-  if(!removing){const p=allPoems().find(p=>p.id===id);if(p)accountPoems=[...accountPoems.filter(x=>x.id!==id),p];}
+  if(!removing){const p=allPoems().find(p=>p.id===id)||window.szeptFindAuthorPoem?.(id);if(p)accountPoems=[...accountPoems.filter(x=>x.id!==id),p];}
   redrawAccount();toast(removing?'Usunięto z Biblioteczki':'Dodano do Biblioteczki');
  }catch(e){console.error(e);toast('Nie udało się zapisać zmiany.');}
  finally{if(gen===accountGeneration){accountBusy=false;if(accountRefreshQueued){accountRefreshQueued=false;refreshAccount();}}}
@@ -1326,7 +1335,7 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
 <script>
 (()=>{
  const el=id=>document.getElementById(id), bell=el('notifyBell'), root=el('notifyList'), status=el('notifyStatus'), counter=el('notifyCount'), all=el('notifyAll'), prefBox=el('notifyPrefs'), prefStatus=el('notifyPrefStatus');
- const defaults={poems:true,likes:true,messages:true,bottles:true};
+ const defaults={poems:true,likes:true,messages:true,bottles:true,followed:true};
  const fields=Object.keys(defaults), inputs=[...prefBox.querySelectorAll('input[type=checkbox]')];
  const cutoff=()=>new Date(Date.now()-30*86400000).toISOString();
  const fresh=date=>Number.isFinite(Date.parse(date))&&Date.parse(date)>=Date.parse(cutoff());
@@ -1355,17 +1364,18 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
    const next=await sessionId();if(next!==uid)reset(next);if(!uid){status.textContent='Powiadomienia są dostępne po zalogowaniu.';paint();return;}
    const owner=uid,gen=generation, since=cutoff();
    const results=await Promise.allSettled([
-    db.from('szept_notification_preferences').select('poems,likes,messages,bottles').eq('user_id',owner).maybeSingle().then(check),
+    db.from('szept_notification_preferences').select('poems,likes,messages,bottles,followed').eq('user_id',owner).maybeSingle().then(check),
     db.rpc('szept_notification_feed').then(check),
     db.from('szept_private_messages').select('id,sender,created_at,read_at').eq('recipient',owner).gte('created_at',since).order('created_at',{ascending:false}).limit(100).then(check),
-    db.rpc('szept_receive_bottles').then(check),db.rpc('szept_my_sent_bottles').then(check)
+    db.rpc('szept_receive_bottles').then(check),db.rpc('szept_my_sent_bottles').then(check),db.rpc('szept_followed_notification_feed').then(check)
    ]);
    if(gen!==generation||await sessionId()!==owner)return;
    const value=i=>results[i].status==='fulfilled'?results[i].value:null;
    if(results[0].status==='fulfilled'){prefs={...defaults,...(value(0)||{})};prefReady=true;prefStatus.textContent='Ustawienia zapisują się na Twoim koncie.';}else{prefReady=false;prefStatus.textContent='Nie udało się pobrać ustawień.';}
    const list=[];
    for(const e of value(1)||[]){const poem=e.kind==='poem';if(!prefs[poem?'poems':'likes'])continue;list.push({key:'event:'+e.event_id,kind:'poem',id:String(e.poem_id),date:e.created_at,icon:poem?'📖':'♡',label:poem?'Nowy wiersz w Czytelni':'Ktoś polubił Twój wiersz',title:e.title||'Bez tytułu'});}
-   if(prefs.messages)for(const m of value(2)||[])list.push({key:'message:'+m.id,kind:'message',id:m.sender,date:m.created_at,already:!!m.read_at,icon:'✉',label:'Nowy prywatny szept',title:'Otwórz rozmowę w Pokoju Szeptów'});
+       if(prefs.followed)for(const e of value(5)||[])list.push({key:'event:'+e.event_id,kind:'poem',id:String(e.poem_id),date:e.created_at,icon:'✦',label:'Nowy wiersz obserwowanego autora',title:(e.signature||'Autor')+' — '+(e.title||'Bez tytułu')});
+    if(prefs.messages)for(const m of value(2)||[])list.push({key:'message:'+m.id,kind:'message',id:m.sender,date:m.created_at,already:!!m.read_at,icon:'✉',label:'Nowy prywatny szept',title:'Otwórz rozmowę w Pokoju Szeptów'});
    if(prefs.bottles){
     for(const b of value(3)||[])if(fresh(b.sent_at))list.push({key:'received:'+window.szeptBottleKey(b),kind:'received',id:window.szeptBottleKey(b),date:b.sent_at,already:!!b.opened_at,icon:'🌊',label:'Butelka dotarła do Twojego brzegu',title:b.title||'Wiadomość z morza'});
     for(const b of value(4)||[])if(fresh(b.opened_at))list.push({key:'opened:'+window.szeptBottleKey(b),kind:'sent',id:window.szeptBottleKey(b),date:b.opened_at,icon:'💌',label:'Twoja butelka została otwarta',title:b.title||'Wiadomość z morza'});
@@ -1389,7 +1399,7 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   if(await sessionId()!==owner)return;
   if(r.kind==='message'){showPage('pokoj-szeptow');window.szeptOpenPrivatePeer?.(r.id);jumpToSzeptSection('pm-panel');return;}
   if(r.kind==='received'||r.kind==='sent'){showPage('bottle');await window.szeptBottleRefresh;const container=el(r.kind==='received'?'receivedBottles':'sentBottles');const card=[...container.children].find(c=>c.dataset.notifyBottle===r.id);if(card){card.tabIndex=-1;card.id='notifyBottleTarget';jumpToSzeptSection(card.id);}else jumpToSzeptSection(r.kind==='received'?'receivedBottles':'sentBottlesSection');return;}
-  activeFilter='Wszystkie';showPage('library');await window.szeptLibraryRefresh;
+  activeFilter='Wszystkie';document.getElementById('authorSearch').value='';showPage('library');await window.szeptLibraryRefresh;
   const id='s'+r.id;
   if(!sharedPoems.some(p=>p.id===id)){try{const p=check(await db.from('Poems').select('id,title,content,emotion,created_at,author_signature').eq('id',r.id).eq('status','published').maybeSingle());if(p){sharedPoems.unshift({id:'s'+p.id,title:p.title,body:p.content,emotion:p.emotion,author:p.author_signature||'Anonim',created:p.created_at});renderLibrary();}}catch(e){console.error(e);}}
   const card=[...el('poemList').children].find(c=>c.dataset.notifyPoem===id);if(card){card.tabIndex=-1;card.id='notifyPoemTarget';jumpToSzeptSection(card.id);}else toast('Ten wiersz nie jest już dostępny.');
@@ -1426,6 +1436,52 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   field.form.addEventListener('submit',()=>{close(root);status.textContent='';});
  }
  document.addEventListener('click',e=>{for(const root of controls)if(!root.contains(e.target))close(root);});
+})();
+</script>
+<script id="szept-author-script">
+(()=>{
+ const el=id=>document.getElementById(id), check=r=>{if(r.error)throw r.error;return r.data;};
+ let anchor=null, current=null, poems=[], version=0, followVersion=0, busy=false;
+ const uid=async()=>{const u=check(await db.auth.getSession()).session?.user;return u&&!u.is_anonymous?u.id:null;};
+ function draw(){
+  el('authorPoems').innerHTML=poems.map(poemCard).join('');
+  el('authorMore').hidden=!current||poems.length>=Number(current.total);
+  const b=el('authorFollow');b.hidden=!current?.can_follow;b.disabled=busy;b.textContent=current?.following?'✓ Obserwujesz · Przestań obserwować':'＋ Obserwuj autora';b.setAttribute('aria-pressed',String(!!current?.following));
+ }
+ window.szeptRenderAuthorCards=()=>{if(el('author-page').classList.contains('active')&&current)draw();};
+ function map(p){return {id:'s'+p.id,title:p.title||'',body:p.content||'',emotion:p.emotion||'',author:p.author_signature||'Anonim',created:p.created_at};}
+ async function open(id,more=false){
+  if(!/^\d+$/.test(String(id)))return;
+  if(!more){anchor=String(id);current=null;poems=[];el('authorName').textContent='Profil autora';el('authorInfo').textContent='Wczytywanie…';el('authorStatus').textContent='';draw();showPage('author-page');}
+  const gen=++version, offset=more?poems.length:0;el('authorMore').disabled=true;
+  try{const data=check(await db.rpc('szept_author_profile',{p_poem_id:String(id),p_offset:offset}));if(gen!==version)return;
+   if(!data){current=null;poems=[];el('authorInfo').textContent='Ten wpis nie ma dostępnego profilu autora.';draw();return;}
+   current=data;poems=[...new Map([...(more?poems:[]),...(data.poems||[]).map(map)].map(p=>[p.id,p])).values()];
+   el('authorName').textContent=data.signature;el('authorInfo').textContent='Opublikowane wiersze: '+data.total+(!data.signed_in?' · Zaloguj się, aby obserwować autora.':'');el('authorStatus').textContent='';draw();
+  }catch(e){if(gen===version){el('authorStatus').textContent='Nie udało się wczytać profilu. Spróbuj ponownie.';console.error(e);}}
+  finally{if(gen===version)el('authorMore').disabled=false;}
+ }
+ window.szeptOpenAuthor=open;window.szeptFindAuthorPoem=id=>poems.find(p=>p.id===id);
+ el('authorMore').onclick=()=>open(anchor,true);
+ el('authorBack').onclick=()=>showPage('library');
+ el('authorFollow').onclick=async()=>{
+  if(!current?.can_follow||busy)return;const id=anchor,gen=version,next=!current.following;busy=true;draw();
+  try{const result=check(await db.rpc('szept_author_set_follow',{p_poem_id:id,p_follow:next}));if(gen===version&&current){current.following=result;el('authorStatus').textContent=result?'Obserwujesz autora. Nowe publikacje pojawią się w powiadomieniach.':'Nie obserwujesz już tego autora.';}refreshFollowed();}
+  catch(e){if(gen===version)el('authorStatus').textContent='Nie udało się zapisać zmiany. Spróbuj ponownie.';console.error(e);}
+  finally{busy=false;draw();}
+ };
+ async function refreshFollowed(){
+  const gen=++followVersion,root=el('followedAuthors');root.textContent='Wczytywanie…';
+  try{const owner=await uid();if(gen!==followVersion)return;if(!owner){root.textContent='Zaloguj się, aby obserwować autorów.';return;}
+   const rows=check(await db.rpc('szept_my_followed_authors'))||[];if(gen!==followVersion||await uid()!==owner)return;
+   root.replaceChildren();if(!rows.length){root.textContent='Nie obserwujesz jeszcze żadnego autora. Kliknij pseudonim w Czytelni.';return;}
+   for(const r of rows){const row=document.createElement('div');row.className='szept-follow-row';const name=document.createElement('button');name.type='button';name.className='soft';name.textContent=r.signature+(r.poem_id?'':' (brak dostępnych wierszy)');name.disabled=!r.poem_id;name.onclick=()=>open(r.poem_id);const stop=document.createElement('button');stop.type='button';stop.className='soft';stop.textContent='Przestań obserwować';stop.onclick=async()=>{stop.disabled=true;try{if(await uid()!==owner)return;check(await db.rpc('szept_author_unfollow',{p_follow_id:r.follow_id}));refreshFollowed();}catch(e){toast('Nie udało się usunąć obserwacji.');stop.disabled=false;}};row.append(name,stop);root.append(row);}
+  }catch(e){if(gen===followVersion)root.textContent='Nie udało się pobrać obserwowanych autorów.';console.error(e);}
+ }
+ window.szeptRefreshFollowed=refreshFollowed;
+ el('authorSearch').addEventListener('input',renderLibrary);
+ db.auth.onAuthStateChange((event)=>{if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event))setTimeout(()=>{refreshFollowed();if(anchor&&el('author-page').classList.contains('active'))open(anchor);},0);});
+ refreshFollowed();
 })();
 </script>
 </body>
