@@ -1,0 +1,140 @@
+name: SZEPT - karty do udostepniania
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Przygotuj narzedzia
+        run: |
+          python -m pip install 'Pillow==11.3.0'
+          sudo apt-get update -qq
+          sudo apt-get install -y fonts-dejavu-core fonts-dejavu-extra
+      - name: Wygeneruj karty
+        run: |
+          node <<'NODE'
+          const fs=require('node:fs');
+          const src=fs.readFileSync('szept-na-dzis.html','utf8');
+          const start=src.indexOf('const data=');
+          const end=src.indexOf('const dust=',start);
+          if(start<0||end<0) throw new Error('Nie znaleziono danych księgi');
+          const vm=require('node:vm');
+          const data=vm.runInNewContext(src.slice(start,end)+'\n;data;',{}, {timeout:5000});
+          function cardId(k,entry){let h=14695981039346656037n;for(const byte of new TextEncoder().encode(JSON.stringify([k,...entry]))){h=BigInt.asUintN(64,(h^BigInt(byte))*1099511628211n);}return k+'-'+h.toString(16).padStart(16,'0');}
+          if(!Array.isArray(data)||data.length!==3||data.some(a=>!Array.isArray(a)||!a.length)) throw new Error('Nieprawidłowe dane');
+          const cards=data.flatMap((a,k)=>a.map(entry=>{if(!Array.isArray(entry)||entry.length<2||entry.some(v=>typeof v!=='string'))throw new Error('Nieprawidłowy tekst');return {id:cardId(k,entry),kind:k,title:entry[0],message:entry[1],author:entry[2]||'Autorskie słowa SZEPTU'};}));
+          fs.writeFileSync('/tmp/szept-cards.json',JSON.stringify(cards));
+          console.log('Liczba losowań: '+data.map(a=>a.length).join(' / '));
+          NODE
+          python <<'PYTHON'
+          from pathlib import Path
+          from PIL import Image, ImageDraw, ImageFont
+          import json, html, math, random, os
+
+          base='https://mangel-r.github.io/szept/'
+          folder=Path('szept-karty'); folder.mkdir(exist_ok=True)
+          cards=json.loads(Path('/tmp/szept-cards.json').read_text())
+          W,H=1200,630
+          fontdir=Path('/usr/share/fonts/truetype/dejavu')
+          serif=str(fontdir/'DejaVuSerif.ttf')
+          italic=str(fontdir/'DejaVuSerif-Italic.ttf')
+          sans=str(fontdir/'DejaVuSans.ttf')
+          from functools import lru_cache
+          @lru_cache(maxsize=256)
+          def font(path,size): return ImageFont.truetype(path,size)
+          # One reusable background; no external image service or tracking.
+          small=Image.new('RGB',(300,158)); px=small.load()
+          for y in range(158):
+              for x in range(300):
+                  a=max(0,1-math.hypot((x-150)/190,(y-72)/125))
+                  px[x,y]=(int(5+17*a),int(10+28*a),int(24+45*a))
+          bg=small.resize((W,H),Image.Resampling.BICUBIC)
+          d=ImageDraw.Draw(bg)
+          gold='#dfbd77'; muted='#a8864b'; pale='#f7e9c9'
+          d.rounded_rectangle((24,24,W-25,H-25),radius=22,outline=muted,width=2)
+          d.rounded_rectangle((34,34,W-35,H-35),radius=17,outline='#665234',width=1)
+          for x,y,sx,sy in [(46,46,1,1),(W-46,46,-1,1),(46,H-46,1,-1),(W-46,H-46,-1,-1)]:
+              d.line([(x,y+44*sy),(x,y),(x+44*sx,y)],fill=gold,width=3)
+              d.polygon([(x+11*sx,y+11*sy),(x+17*sx,y+6*sy),(x+23*sx,y+11*sy),(x+17*sx,y+16*sy)],fill=gold)
+          rng=random.Random(44)
+          for i in range(75):
+              x=rng.randrange(49,W-49); y=rng.randrange(48,H-48)
+              if 105<x<W-105 and 100<y<H-100: continue
+              r=rng.choice([1,1,1,2]); d.ellipse((x-r,y-r,x+r,y+r),fill=rng.choice(['#776346','#aa8c52','#d3b47a']))
+          # Crescent and divider.
+          moonshade=bg.getpixel((605,60)); d.ellipse((583,47,617,81),fill=gold); d.ellipse((594,43,623,73),fill=moonshade)
+          d.line((445,137,755,137),fill=muted,width=1)
+          d.polygon([(600,132),(605,137),(600,142),(595,137)],fill=gold)
+          d.line((270,523,930,523),fill=muted,width=1)
+          d.text((600,550),'S Z E P T',font=font(serif,26),fill=gold,anchor='mm')
+          d.text((600,578),'Przystań dla słów i emocji',font=font(italic,21),fill=pale,anchor='mm')
+
+          def wrap(draw,text,f,width):
+              lines=[]
+              for paragraph in text.split('\n'):
+                  line=''
+                  for word in paragraph.split():
+                      trial=(line+' '+word).strip()
+                      if line and draw.textlength(trial,font=f)>width:
+                          lines.append(line); line=word
+                      else: line=trial
+                  lines.append(line)
+              return lines
+
+          def fit(draw,text,path,largest,smallest,width,height):
+              for size in range(largest,smallest-1,-1):
+                  f=font(path,size); lines=wrap(draw,text,f,width); step=round(size*1.35)
+                  if len(lines)*step<=height and all(draw.textlength(line,font=f)<=width for line in lines):
+                      return f,lines,step
+              raise ValueError('Tekst nie mieści się na karcie: '+text)
+
+          def center(draw,text,path,largest,smallest,width,height,y,fill):
+              f,lines,step=fit(draw,text,path,largest,smallest,width,height)
+              for i,line in enumerate(lines):
+                  draw.text((W/2,y+(i-(len(lines)-1)/2)*step),line,font=f,fill=fill,anchor='mm')
+
+          esc=lambda s:html.escape(s,quote=True)
+          labels=['SŁOWO DNIA','AFIRMACJA','SZEPT LITERATURY']
+          seen={}
+          for c in cards:
+              id=c['id']; kind=c['kind']; title=c['title']; message=c['message']; author=c['author']
+              if id in seen:
+                  if seen[id]!=c: raise ValueError('Kolizja identyfikatorów: '+id)
+                  continue
+              seen[id]=c
+              image=bg.copy(); draw=ImageDraw.Draw(image)
+              draw.text((600,109),labels[kind],font=font(sans,24),fill=gold,anchor='mm')
+              if kind==0:
+                  center(draw,title,serif,48,30,1000,75,193,gold)
+                  center(draw,message,serif,48,30,1000,220,340,pale)
+              else:
+                  center(draw,message,serif,55,30,1000,270,312,pale)
+              center(draw,author,italic,24,17,1000,60,482,gold)
+              image.save(folder/(id+'.jpg'),quality=85,optimize=True,progressive=False)
+              url=base+'szept-karty/'+id+'.html'; img=base+'szept-karty/'+id+'.jpg'
+              ogtitle=(title+' — ' if kind==0 else '')+message
+              desc=author+' | SZEPT — Przystań dla słów i emocji'
+              page=f'''<!doctype html><html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{esc(ogtitle)} | SZEPT</title><link rel="canonical" href="{url}"><meta property="og:type" content="website"><meta property="og:locale" content="pl_PL"><meta property="og:site_name" content="SZEPT"><meta property="og:url" content="{url}"><meta property="og:title" content="{esc(ogtitle)}"><meta property="og:description" content="{esc(desc)}"><meta property="og:image" content="{img}"><meta property="og:image:secure_url" content="{img}"><meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{esc(ogtitle)}"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{esc(ogtitle)}"><meta name="twitter:image" content="{img}"><style>*{{box-sizing:border-box}}body{{margin:0;min-height:100vh;background:radial-gradient(ellipse at top,#1b2b48,#050b19 70%);color:#f4d99e;font:20px Georgia,serif;text-align:center}}main{{max-width:1000px;margin:auto;padding:28px 16px}}img{{display:block;width:100%;height:auto;border-radius:12px;margin:20px auto}}a{{display:inline-block;color:inherit;padding:12px 20px;margin:6px;border:1px solid #b99a60;border-radius:30px;text-decoration:none}}a:focus-visible{{outline:2px solid white}}h1{{font-size:clamp(24px,5vw,36px)}}p{{line-height:1.5}}footer{{font-size:16px;margin-top:24px}}</style></head><body><main><h1>{esc(title)}</h1><img src="{id}.jpg" width="1200" height="630" alt="{esc(message+' — '+author)}"><a href="../szept-na-dzis.html">Otwórz magiczną księgę →</a><a href="{id}.jpg" download="szept-na-dzis.jpg">Pobierz kartę</a><footer>SZEPT — Przystań dla słów i emocji</footer></main></body></html>'''
+              (folder/(id+'.html')).write_text(page,encoding='utf-8')
+          print(f'Gotowe: {len(seen)} indywidualnych kart i stron.')
+          PYTHON
+      - name: Zapisz karty w repozytorium
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -- szept-karty/
+          if git diff --cached --quiet; then
+            echo "Karty sa aktualne."
+          else
+            git commit -m "SZEPT: indywidualne karty do udostepniania"
+            git push origin HEAD:main
+          fi
