@@ -378,6 +378,8 @@ a.blog-hero-link:hover{background:#e5c98a16}
 #home .hero::before{display:none!important;}
 #home .hero h1,#home .hero .lead{text-shadow:0 2px 8px #030817,0 0 16px #030817;}
 @media(max-width:700px){#home .sea-banner{aspect-ratio:1536 / 570!important;}#home .hero{padding-top:12px;background:linear-gradient(180deg,transparent,#080e1d 46%)!important;}}
+
+#konto-uzytkownika [hidden]{display:none!important}
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap">
 <style>
@@ -514,7 +516,7 @@ a.blog-hero-link:hover{background:#e5c98a16}
   <div class="hero">
    <h1>Na brzegu ciszy<br><em>rodzą się najpiękniejsze słowa.</em></h1>
    <p class="lead">Czytaj. Pisz. Poczuj.</p>
-   <div class="hero-actions"><button class="primary" onclick="showPage('library')">Odkryj poezję</button><button class="ghost" onclick="showPage('write')">Napisz swój wiersz</button><a class="ghost blog-hero-link" href="./miedzy-slowami.html">✦ Między słowami — blog</a></div>
+   <div class="hero-actions"><button class="soft" onclick="showPage('profile','konto-uzytkownika')">Moje konto / Zaloguj się</button><button class="primary" onclick="showPage('library')">Odkryj poezję</button><button class="ghost" onclick="showPage('write')">Napisz swój wiersz</button><a class="ghost blog-hero-link" href="./miedzy-slowami.html">✦ Między słowami — blog</a></div>
   </div>
   <a href="./szept-na-dzis.html" aria-label="Szept na dziś – otwórz magiczną księgę" style="display:block;margin:24px 0;border:1px solid #bfa36a;border-radius:16px;overflow:hidden;box-shadow:0 0 25px #c6a35a33"><img src="./szept-ksiega.jpg" alt="Szept na dziś – Słowo dnia, Afirmacja, Szept literatury. Otwórz magiczną księgę" style="display:block;width:100%;height:auto" loading="lazy"></a>
   <div class="section">
@@ -588,7 +590,13 @@ a.blog-hero-link:hover{background:#e5c98a16}
    <div class="field"><label for="bio">Kilka słów o Tobie</label><textarea id="bio" style="min-height:90px" maxlength="240" placeholder="Lubię pisać o..."></textarea></div>
        <button class="primary" onclick="saveProfile()">Zapisz profil</button>
     <div id="notifyPrefs" class="card" style="margin:20px 0;background:#0b1529" hidden><h3 id="notifyPrefsHeading" tabindex="-1">Powiadomienia</h3><p class="hint">Wybierz, o czym chcesz otrzymywać powiadomienia.</p><label><input type="checkbox" data-pref="poems" checked>Nowe wiersze w Czytelni</label><label><input type="checkbox" data-pref="followed" checked>Nowe wiersze obserwowanych autorów</label><label><input type="checkbox" data-pref="likes" checked>Serduszka pod moimi wierszami</label><label><input type="checkbox" data-pref="messages" checked>Prywatne szepty</label><label><input type="checkbox" data-pref="bottles" checked>Otrzymane i otwarte butelki</label><p class="hint" id="notifyPrefStatus" role="status"></p></div>
-   <div class="profile-stat"><button type="button" class="stat" onclick="jumpToSzeptSection('myPublishedSection')"><strong id="myCount">0</strong><span class="hint">Moje wiersze</span></button><button type="button" class="stat" onclick="jumpToSzeptSection('savedSection')"><strong id="savedCount">0</strong><span class="hint">Zapisane</span></button><button type="button" class="stat" onclick="showPage('bottle','sentBottlesSection')"><strong id="bottleCount">0</strong><span class="hint">Butelki</span></button></div>
+   <section id="konto-uzytkownika" class="card" style="max-width:520px;margin:24px auto;scroll-margin-top:130px">
+<h2>Twoje konto w SZEPCIE</h2><p id="auth-status" class="sub" role="status">Sprawdzam konto…</p>
+<div id="auth-guest"><div class="row"><button class="soft" type="button" onclick="authMode('login')">Logowanie</button><button class="soft" type="button" onclick="authMode('register')">Rejestracja</button></div>
+<form id="auth-form"><div class="field"><label for="auth-email">Adres e-mail</label><input id="auth-email" type="email" autocomplete="email" required></div><div class="field" id="auth-pass-field"><label for="auth-password">Hasło</label><input id="auth-password" type="password" autocomplete="current-password" required><label><input type="checkbox" style="width:auto" onchange="document.getElementById('auth-password').type=this.checked?'text':'password'"> Pokaż hasło</label></div><button class="primary" id="auth-submit" style="width:100%">Zaloguj się</button></form>
+<button class="ghost" type="button" onclick="authMode('reset')" style="margin-top:12px">Nie pamiętam hasła</button><button class="soft" type="button" onclick="szeptGoogle()" style="display:block;width:100%;margin-top:12px">Zaloguj się przez Google</button><p class="hint">Jeśli Google nie jest jeszcze dostępne, użyj e-maila i hasła.</p></div>
+<div id="auth-member" hidden><button class="ghost" onclick="szeptWyloguj()">Wyloguj się</button></div><p id="auth-komunikat" role="status" aria-live="polite"></p></section>
+<div class="profile-stat"><button type="button" class="stat" onclick="jumpToSzeptSection('myPublishedSection')"><strong id="myCount">0</strong><span class="hint">Moje wiersze</span></button><button type="button" class="stat" onclick="jumpToSzeptSection('savedSection')"><strong id="savedCount">0</strong><span class="hint">Zapisane</span></button><button type="button" class="stat" onclick="showPage('bottle','sentBottlesSection')"><strong id="bottleCount">0</strong><span class="hint">Butelki</span></button></div>
    <div class="card" style="margin:24px 0;background:#0b1529;border:1px solid #35415d">
     <h3 id="myPublishedSection" tabindex="-1">Moje opublikowane wiersze ✍️</h3>
     <p class="hint">Tutaj zmienisz podpis „Anonim” na swój pseudonim. Tylko Ty możesz zmieniać podpisy swoich wierszy.</p>
@@ -1048,76 +1056,21 @@ refreshSharedPoems();
   </form>
  <p id="komunikat-wiersza"></p>
 </section>
- <section id="konto-uzytkownika">
-  <h2>Twoje konto w SZEPCIE</h2>
-  <p>Czytać wiersze może każdy. Aby dodać własny, zaloguj się.</p>
-
-  <input id="auth-email" type="email"
-         placeholder="Adres e-mail" autocomplete="email">
-
-  <input id="auth-password" type="password"
-         placeholder="Hasło" autocomplete="current-password">
-
-  <button type="button" onclick="szeptZarejestruj()">
-    Zarejestruj się
-  </button>
-
-  <button type="button" onclick="szeptZaloguj()">
-    Zaloguj się
-  </button>
-
-  <button type="button" onclick="szeptWyloguj()">
-    Wyloguj się
-  </button>
-
-  <p id="auth-komunikat"></p>
-</section>
- <script>
-  function szeptDaneLogowania() {
-    return {
-      email: document.getElementById('auth-email').value.trim(),
-      password: document.getElementById('auth-password').value
-    };
-  }
-
-  function szeptKomunikat(tekst) {
-    document.getElementById('auth-komunikat').textContent = tekst;
-  }
-
-  async function szeptZarejestruj() {
-    const { email, password } = szeptDaneLogowania();
-
-    if (!email || !password) {
-      szeptKomunikat('Podaj e-mail i hasło.');
-      return;
-    }
-
-    const { error } = await db.auth.signUp({ email, password });
-
-    szeptKomunikat(error
-      ? 'Błąd: ' + error.message
-      : 'Sprawdź pocztę i potwierdź rejestrację.');
-  }
-
-  async function szeptZaloguj() {
-    const { email, password } = szeptDaneLogowania();
-
-    const { error } = await db.auth.signInWithPassword({
-      email, password
-    });
-
-    szeptKomunikat(error
-      ? 'Błąd: ' + error.message
-      : 'Zalogowano pomyślnie!');
-  }
-
-  async function szeptWyloguj() {
-    const { error } = await db.auth.signOut();
-
-    szeptKomunikat(error
-      ? 'Błąd: ' + error.message
-      : 'Wylogowano.');
-  }
+ 
+<script>
+let authView='login', authRecovery=false, authBusy=false;
+const authEl=id=>document.getElementById(id);
+const authReturn='https://mangel-r.github.io/szept/';
+function szeptKomunikat(t){authEl('auth-komunikat').textContent=t;}
+function authMode(mode){if(authRecovery&&mode!=='update')return;authView=mode;const p=authEl('auth-password'),e=authEl('auth-email');e.parentElement.hidden=mode==='update';e.required=mode!=='update';authEl('auth-pass-field').hidden=mode==='reset';p.required=mode!=='reset';p.autocomplete=mode==='login'?'current-password':'new-password';p.minLength=mode==='register'||mode==='update'?6:0;authEl('auth-submit').textContent=({login:'Zaloguj się',register:'Utwórz konto',reset:'Wyślij link do zmiany hasła',update:'Zapisz nowe hasło'})[mode];szeptKomunikat('');}
+function authError(e){const c=e?.code||'';return ({invalid_credentials:'Nieprawidłowy e-mail lub hasło.',email_not_confirmed:'Potwierdź adres e-mail. Sprawdź również spam.',weak_password:'Wybierz silniejsze hasło.',over_email_send_rate_limit:'Zbyt wiele wiadomości. Spróbuj później.',user_already_exists:'Konto już istnieje. Zaloguj się.',provider_disabled:'Logowanie Google nie jest jeszcze dostępne.'})[c]||'Nie udało się wykonać operacji. Sprawdź dane i spróbuj ponownie.';}
+async function authAction(mode){if(authBusy)return;const email=authEl('auth-email').value.trim(),password=authEl('auth-password').value;authBusy=true;authEl('auth-submit').disabled=true;szeptKomunikat('Proszę czekać…');try{let r;if(mode==='login')r=await db.auth.signInWithPassword({email,password});if(mode==='register')r=await db.auth.signUp({email,password,options:{emailRedirectTo:authReturn}});if(mode==='reset')r=await db.auth.resetPasswordForEmail(email,{redirectTo:authReturn});if(mode==='update')r=await db.auth.updateUser({password});if(r.error)throw r.error;if(mode==='update'){authRecovery=false;authMode('login');authDraw(r.data.user);}authEl('auth-password').value='';szeptKomunikat(mode==='register'?(r.data.session?'Konto utworzone.':'Sprawdź pocztę i spam, aby potwierdzić konto.'):mode==='reset'?'Jeśli konto istnieje, otrzymasz wiadomość z linkiem.':mode==='update'?'Hasło zostało zmienione.':'Zalogowano pomyślnie.');}catch(e){szeptKomunikat(authError(e));}finally{authBusy=false;authEl('auth-submit').disabled=false;}}
+function szeptZaloguj(){authMode('login');authEl('auth-form').requestSubmit();}function szeptZarejestruj(){authMode('register');authEl('auth-form').requestSubmit();}
+async function szeptWyloguj(){try{const r=await db.auth.signOut();if(r.error)throw r.error;szeptKomunikat('Wylogowano.');}catch(e){szeptKomunikat(authError(e));}}
+async function szeptGoogle(){if(authRecovery)return;try{const r=await db.auth.signInWithOAuth({provider:'google',options:{redirectTo:authReturn}});if(r.error)throw r.error;}catch(e){szeptKomunikat(authError(e));}}
+function authDraw(u){const logged=!!u&&!u.is_anonymous;authEl('auth-guest').hidden=logged&&!authRecovery;authEl('auth-member').hidden=!logged||authRecovery;authEl('auth-status').textContent=authRecovery?'Ustaw nowe hasło.':logged?'Zalogowano: '+(u.email||'użytkownik'):'Masz konto? Zaloguj się lub załóż nowe.';}
+authEl('auth-form').addEventListener('submit',e=>{e.preventDefault();authAction(authView);});
+db.auth.onAuthStateChange((event,session)=>{if(event==='PASSWORD_RECOVERY'){authRecovery=true;authMode('update');setTimeout(()=>{showPage('profile');authEl('konto-uzytkownika').scrollIntoView();},0);}authDraw(session?.user);});
 </script>
 
 <script>
@@ -1162,8 +1115,8 @@ async function sprawdzModeratora() {
   if (!szeptCzyAdmin && document.getElementById('moderation').classList.contains('active')) {
     showPage('home');
   }
-  const komunikat = document.getElementById('auth-komunikat');
-  if (komunikat && !error) {
+  const komunikat = document.getElementById('auth-status');
+  if (komunikat && !error && !authRecovery) {
     komunikat.textContent = user && !user.is_anonymous
       ? 'Zalogowano: ' + (user.email || 'użytkownik') + (szeptCzyAdmin ? ' (administrator)' : '')
       : 'Nie jesteś zalogowana/zalogowany.';
