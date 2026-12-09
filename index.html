@@ -448,7 +448,22 @@ a.blog-hero-link:hover{background:#e5c98a16}
 </style>
 <style id="szept-author-style">
 .szept-author-link{background:none;border:0;color:#e5c98a;font:inherit;text-decoration:underline;text-underline-offset:3px;padding:3px 0;cursor:pointer;text-align:left;overflow-wrap:anywhere;min-width:0}.szept-author-link:hover{color:#fff}.szept-follow-row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid #ffffff20}#authorFollow[hidden],#authorMore[hidden]{display:none!important}#authorName{overflow-wrap:anywhere}#author-page .card-actions{flex-wrap:wrap}#authorSearch{width:100%;max-width:520px}
-</style></head>
+</style>
+<style id="szept-daily-ritual-style">
+.szept-daily-ritual{margin:26px 0 30px;padding:clamp(20px,3vw,30px);border:1px solid #d9bd7a66;border-radius:20px;background:radial-gradient(ellipse at 85% 0%,#34456888,transparent 58%),linear-gradient(145deg,#14223d,#0a1428 82%);box-shadow:0 15px 40px #02061155;color:#f4f0e7}
+.szept-daily-top{display:flex;align-items:center;justify-content:space-between;gap:20px;padding-bottom:18px;border-bottom:1px solid #e5c98a33}
+.szept-daily-eyebrow{display:block;color:#e5c98a;font-size:10px;font-weight:750;letter-spacing:2px}
+.szept-daily-date{margin-top:5px;font:clamp(19px,2.4vw,25px) Georgia,serif;color:#f5e8c9}
+.szept-daily-clock-wrap{text-align:right}
+.szept-daily-clock{display:block;margin-top:3px;color:#f4d99e;font:clamp(25px,3vw,34px) Georgia,serif;font-variant-numeric:tabular-nums;letter-spacing:2px}
+.szept-daily-quote{padding:21px 5px 2px;text-align:center}
+.szept-daily-quote blockquote{max-width:780px;margin:12px auto 10px;color:#f7efdf;font:clamp(19px,2.6vw,27px)/1.55 Georgia,serif;text-wrap:pretty;animation:szeptQuoteAppear .9s ease both}
+.szept-daily-quote-date{color:#aebbd0;font-size:12px;letter-spacing:.5px}
+@keyframes szeptQuoteAppear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:540px){.szept-daily-top{align-items:flex-start}.szept-daily-date{font-size:18px}.szept-daily-clock{font-size:24px;letter-spacing:1px}.szept-daily-ritual{padding:18px 15px}}
+@media(prefers-reduced-motion:reduce){.szept-daily-quote blockquote{animation:none}}
+</style>
+</head>
 <body>
 <header>
  <div class="shell topbar">
@@ -518,6 +533,18 @@ a.blog-hero-link:hover{background:#e5c98a16}
    <p class="lead">Czytaj. Pisz. Poczuj.</p>
    <div class="hero-actions"><button class="soft" onclick="showPage('profile','konto-uzytkownika')">Moje konto / Zaloguj się</button><button class="primary" onclick="showPage('library')">Odkryj poezję</button><button class="ghost" onclick="showPage('write')">Napisz swój wiersz</button><a class="ghost blog-hero-link" href="./miedzy-slowami.html">✦ Między słowami — blog</a></div>
   </div>
+
+  <section class="szept-daily-ritual" aria-label="Codzienny rytuał SZEPTU">
+   <div class="szept-daily-top">
+    <div><span class="szept-daily-eyebrow">☾ DZISIAJ W SZEPCIE</span><div id="szeptDailyDate" class="szept-daily-date">Ładowanie daty…</div></div>
+    <div class="szept-daily-clock-wrap"><span class="szept-daily-eyebrow">CZAS DLA SIEBIE</span><time id="szeptDailyClock" class="szept-daily-clock" aria-label="Aktualna godzina w Polsce">--:--:--</time></div>
+   </div>
+   <div class="szept-daily-quote">
+    <span class="szept-daily-eyebrow">🪶 SZEPT DNIA</span>
+    <blockquote id="szeptDailyQuote" aria-live="polite">Niech dzisiejszy dzień przyniesie Ci chwilę spokoju.</blockquote>
+    <div class="szept-daily-quote-date" id="szeptDailyQuoteDate"></div>
+   </div>
+  </section>
   <a href="./szept-na-dzis.html" aria-label="Szept na dziś – otwórz magiczną księgę" style="display:block;margin:24px 0;border:1px solid #bfa36a;border-radius:16px;overflow:hidden;box-shadow:0 0 25px #c6a35a33"><img src="./szept-ksiega.jpg" alt="Szept na dziś – Słowo dnia, Afirmacja, Szept literatury. Otwórz magiczną księgę" style="display:block;width:100%;height:auto" loading="lazy"></a>
   <div class="section">
    <div class="section-head"><div><div class="eyebrow">Słowa, które zostają</div><h2>Na dobry początek</h2><p class="sub">Kilka wierszy czeka, aż je odkryjesz.</p></div><button class="soft" onclick="showPage('library')">Cała czytelnia →</button></div>
@@ -1435,6 +1462,62 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
  el('authorSearch').addEventListener('input',renderLibrary);
  db.auth.onAuthStateChange((event)=>{if(['INITIAL_SESSION','SIGNED_IN','SIGNED_OUT','USER_UPDATED'].includes(event))setTimeout(()=>{refreshFollowed();if(anchor&&el('author-page').classList.contains('active'))open(anchor);},0);});
  refreshFollowed();
+})();
+</script>
+
+<script id="szept-daily-ritual-script">
+(function(){
+ const dateEl=document.getElementById('szeptDailyDate');
+ const clockEl=document.getElementById('szeptDailyClock');
+ const quoteEl=document.getElementById('szeptDailyQuote');
+ const quoteDateEl=document.getElementById('szeptDailyQuoteDate');
+ const photo=document.querySelector('#home .sea-banner img');
+ if(!dateEl||!clockEl||!quoteEl||!quoteDateEl||!photo)return;
+ const zone='Europe/Warsaw';
+ const dateFmt=new Intl.DateTimeFormat('pl-PL',{timeZone:zone,day:'numeric',month:'long',year:'numeric'});
+ const clockFmt=new Intl.DateTimeFormat('pl-PL',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
+ const isoFmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
+ const quotes=["Nie każda cisza jest pustką. Czasem właśnie w niej serce odnajduje własny głos.", "To, co najdelikatniejsze, potrafi przetrwać najgłośniejsze burze.", "Nie musisz dziś rozumieć całej drogi. Wystarczy, że zrobisz jeden spokojny krok.", "Są słowa, które nie szukają odpowiedzi — chcą tylko zostać usłyszane.", "Nawet najdłuższa noc nosi w sobie obietnicę świtu.", "Nie odkładaj czułości na później. Drobne gesty także potrafią zmieniać świat.", "Każdy człowiek jest oceanem, którego nie da się poznać z jednego brzegu.", "Czasem odwaga ma cichy głos i mówi: spróbuję jeszcze raz.", "Pozwól myślom odpłynąć. Nie każda z nich musi wrócić z tobą na brzeg.", "Najpiękniejsze spotkania zaczynają się tam, gdzie kończy się pośpiech.", "Jeśli dziś możesz podarować komuś spokój, podaruj go także sobie.", "Serce pamięta światło nawet wtedy, gdy oczy widzą tylko zmierzch.", "Nie wszystko, co odchodzi, zabiera ze sobą to, co było piękne.", "W małych chwilach mieszczą się czasem całe, wielkie światy.", "Nie bój się być łagodnością w miejscu, które zna tylko pośpiech.", "Twoje słowa mogą stać się przystanią dla kogoś, kto długo płynął pod wiatr.", "Zostaw uchylone okno dla nadziei. Ona często przychodzi bez pukania.", "Nie musisz być falą, która zdobywa brzeg. Możesz być spokojem, który go otula.", "Każdy nowy dzień jest czystą kartką, nawet jeśli wczoraj zostawiło na niej ślady.", "Czułość nie jest słabością. Jest siłą, która nie potrzebuje hałasu.", "Czasem wystarczy jedno dobre słowo, by w czyimś świecie zapaliło się światło.", "Nie porównuj swojego świtu z czyimś południem. Każde serce ma własny czas.", "To, co prawdziwe, nie zawsze jest głośne. Często po prostu trwa.", "Zatrzymaj na chwilę dzień. Niech dusza dogoni twoje kroki.", "Niech dzisiejszy wiatr zabierze zwątpienie, a przyniesie odrobinę odwagi.", "Możesz zaczynać od nowa tyle razy, ile razy odnajdziesz w sobie nadzieję.", "Niektóre marzenia dojrzewają w ciszy, zanim odważą się zakwitnąć.", "Tam, gdzie kończy się pewność, czasem zaczyna się najpiękniejsza podróż.", "Bądź dla siebie miejscem, do którego zawsze można wrócić.", "Niech to, co dziś powiesz, będzie mostem, a nie murem.", "Morze nie pyta fal, dokąd płyną. Daje im przestrzeń, by odnalazły brzeg."];
+ const bottlePhoto=photo.getAttribute('src');
+ const photos=[
+  {src:bottlePhoto,alt:'Butelka z listem na morskim brzegu — fotografia SZEPTU'},
+  {src:'./szept-zachod.jpg',alt:'Zachód słońca nad morzem i butelka z listem'},
+  {src:'./szept-morze.png',alt:'Morskie fale w granatowo-złotym klimacie SZEPTU'},
+  {src:'./szept-fale.jpg',alt:'Światło i fale w morskim pejzażu SZEPTU'},
+  {src:'./szept-podglad-20261127.jpg',alt:'Butelka z listem o zachodzie słońca'}
+ ];
+ const dayNumber=iso=>{
+  const parts=iso.split('-').map(Number);
+  return Math.floor(Date.UTC(parts[0],parts[1]-1,parts[2])/86400000);
+ };
+ let lastDate='';
+ function update(){
+  const now=new Date();
+  const iso=isoFmt.format(now);
+  dateEl.textContent=dateFmt.format(now);
+  clockEl.textContent=clockFmt.format(now);
+  clockEl.dateTime=iso+'T'+clockFmt.format(now);
+  if(iso!==lastDate){
+   lastDate=iso;
+   const day=dayNumber(iso);
+   const quote=quotes[((day%quotes.length)+quotes.length)%quotes.length];
+   quoteEl.style.animation='none';
+   void quoteEl.offsetWidth;
+   quoteEl.textContent=quote;
+   quoteEl.style.animation='';
+   quoteDateEl.textContent='Cytat przypisany do dnia: '+dateFmt.format(now);
+   const selected=photos[((day%photos.length)+photos.length)%photos.length];
+   photo.style.opacity='0';
+   photo.addEventListener('load',()=>{photo.style.opacity='1';},{once:true});
+   photo.src=selected.src;
+   photo.alt=selected.alt;
+   photo.style.transition='opacity .7s ease';
+   const banner=document.querySelector('#home .sea-banner');
+   if(banner)banner.setAttribute('aria-label',selected.alt);
+  }
+ }
+ update();
+ window.setInterval(update,1000);
 })();
 </script>
 </body>
