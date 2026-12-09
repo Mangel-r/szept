@@ -462,6 +462,11 @@ a.blog-hero-link:hover{background:#e5c98a16}
 @keyframes szeptQuoteAppear{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:540px){.szept-daily-top{align-items:flex-start}.szept-daily-date{font-size:18px}.szept-daily-clock{font-size:24px;letter-spacing:1px}.szept-daily-ritual{padding:18px 15px}}
 @media(prefers-reduced-motion:reduce){.szept-daily-quote blockquote{animation:none}}
+
+.szept-daily-photo-wrap{margin:22px auto 0;max-width:900px;text-align:center}
+.szept-daily-photo{display:block;width:100%;max-height:390px;aspect-ratio:16/7;object-fit:cover;border:1px solid #d9bd7a88;border-radius:15px;box-shadow:0 12px 30px #02061166;opacity:1;transition:opacity .65s ease}
+.szept-daily-photo.is-changing{opacity:0}
+.szept-daily-photo-wrap figcaption{margin-top:9px;color:#aebbd0;font-size:11px;letter-spacing:.5px}
 </style>
 </head>
 <body>
@@ -544,8 +549,20 @@ a.blog-hero-link:hover{background:#e5c98a16}
     <blockquote id="szeptDailyQuote" aria-live="polite">Niech dzisiejszy dzień przyniesie Ci chwilę spokoju.</blockquote>
     <div class="szept-daily-quote-date" id="szeptDailyQuoteDate"></div>
    </div>
+   <figure class="szept-daily-photo-wrap">
+    <img id="szeptDailyPhoto" class="szept-daily-photo" src="./szept-zachod.jpg" alt="Butelka z listem na morskim brzegu o zachodzie słońca" loading="eager">
+    <figcaption id="szeptDailyPhotoCaption">Obraz dnia — wspólny dla wszystkich odwiedzających SZEPT</figcaption>
+   </figure>
   </section>
-  <a href="./szept-na-dzis.html" aria-label="Szept na dziś – otwórz magiczną księgę" style="display:block;margin:24px 0;border:1px solid #bfa36a;border-radius:16px;overflow:hidden;box-shadow:0 0 25px #c6a35a33"><img src="./szept-ksiega.jpg" alt="Szept na dziś – Słowo dnia, Afirmacja, Szept literatury. Otwórz magiczną księgę" style="display:block;width:100%;height:auto" loading="lazy"></a>
+  <a href="./szept-na-dzis.html" aria-label="Otwórz Księgę Szeptów" style="display:flex;align-items:center;gap:18px;max-width:760px;margin:20px auto 26px;padding:12px 18px 12px 12px;border:1px solid #bfa36a88;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#14223d,#0a1428);box-shadow:0 10px 28px #02061144;text-decoration:none;color:#f4f0e7">
+   <img src="./szept-ksiega.jpg" alt="Okładka Księgi Szeptów" style="display:block;flex:0 0 112px;width:112px;height:104px;object-fit:cover;object-position:center;border-radius:10px;border:1px solid #d9bd7a66" loading="lazy">
+   <span style="display:flex;flex-direction:column;align-items:flex-start;gap:5px;min-width:0">
+    <span style="color:#e5c98a;font-size:10px;font-weight:750;letter-spacing:2px">CHWILA DLA DUSZY</span>
+    <strong style="font:26px Georgia,serif;color:#f4e5c2">Księga Szeptów</strong>
+    <span style="color:#c3ccdc;font-size:13px;line-height:1.45">Słowo dnia, afirmacja i literackie inspiracje — w jednym miejscu.</span>
+    <span style="margin-top:3px;color:#e5c98a;font-size:12px;font-weight:700;letter-spacing:.4px">Otwórz księgę →</span>
+   </span>
+  </a>
   <div class="section">
    <div class="section-head"><div><div class="eyebrow">Słowa, które zostają</div><h2>Na dobry początek</h2><p class="sub">Kilka wierszy czeka, aż je odkryjesz.</p></div><button class="soft" onclick="showPage('library')">Cała czytelnia →</button></div>
    <p class="szept-heart-invitation">Gdy słowa dotkną Twojej duszy,<br>zostaw ślad swojego serca.<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-9-5.7-9-12a5 5 0 0 1 9-3 5 5 0 0 1 9 3c0 6.3-9 12-9 12z"/></svg></p>
@@ -1471,25 +1488,22 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
  const clockEl=document.getElementById('szeptDailyClock');
  const quoteEl=document.getElementById('szeptDailyQuote');
  const quoteDateEl=document.getElementById('szeptDailyQuoteDate');
- const photo=document.querySelector('#home .sea-banner img');
- if(!dateEl||!clockEl||!quoteEl||!quoteDateEl||!photo)return;
+ const dailyPhoto=document.getElementById('szeptDailyPhoto');
+ const photoCaption=document.getElementById('szeptDailyPhotoCaption');
+ if(!dateEl||!clockEl||!quoteEl||!quoteDateEl||!dailyPhoto)return;
  const zone='Europe/Warsaw';
  const dateFmt=new Intl.DateTimeFormat('pl-PL',{timeZone:zone,day:'numeric',month:'long',year:'numeric'});
  const clockFmt=new Intl.DateTimeFormat('pl-PL',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
  const isoFmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
  const quotes=["Nie każda cisza jest pustką. Czasem właśnie w niej serce odnajduje własny głos.", "To, co najdelikatniejsze, potrafi przetrwać najgłośniejsze burze.", "Nie musisz dziś rozumieć całej drogi. Wystarczy, że zrobisz jeden spokojny krok.", "Są słowa, które nie szukają odpowiedzi — chcą tylko zostać usłyszane.", "Nawet najdłuższa noc nosi w sobie obietnicę świtu.", "Nie odkładaj czułości na później. Drobne gesty także potrafią zmieniać świat.", "Każdy człowiek jest oceanem, którego nie da się poznać z jednego brzegu.", "Czasem odwaga ma cichy głos i mówi: spróbuję jeszcze raz.", "Pozwól myślom odpłynąć. Nie każda z nich musi wrócić z tobą na brzeg.", "Najpiękniejsze spotkania zaczynają się tam, gdzie kończy się pośpiech.", "Jeśli dziś możesz podarować komuś spokój, podaruj go także sobie.", "Serce pamięta światło nawet wtedy, gdy oczy widzą tylko zmierzch.", "Nie wszystko, co odchodzi, zabiera ze sobą to, co było piękne.", "W małych chwilach mieszczą się czasem całe, wielkie światy.", "Nie bój się być łagodnością w miejscu, które zna tylko pośpiech.", "Twoje słowa mogą stać się przystanią dla kogoś, kto długo płynął pod wiatr.", "Zostaw uchylone okno dla nadziei. Ona często przychodzi bez pukania.", "Nie musisz być falą, która zdobywa brzeg. Możesz być spokojem, który go otula.", "Każdy nowy dzień jest czystą kartką, nawet jeśli wczoraj zostawiło na niej ślady.", "Czułość nie jest słabością. Jest siłą, która nie potrzebuje hałasu.", "Czasem wystarczy jedno dobre słowo, by w czyimś świecie zapaliło się światło.", "Nie porównuj swojego świtu z czyimś południem. Każde serce ma własny czas.", "To, co prawdziwe, nie zawsze jest głośne. Często po prostu trwa.", "Zatrzymaj na chwilę dzień. Niech dusza dogoni twoje kroki.", "Niech dzisiejszy wiatr zabierze zwątpienie, a przyniesie odrobinę odwagi.", "Możesz zaczynać od nowa tyle razy, ile razy odnajdziesz w sobie nadzieję.", "Niektóre marzenia dojrzewają w ciszy, zanim odważą się zakwitnąć.", "Tam, gdzie kończy się pewność, czasem zaczyna się najpiękniejsza podróż.", "Bądź dla siebie miejscem, do którego zawsze można wrócić.", "Niech to, co dziś powiesz, będzie mostem, a nie murem.", "Morze nie pyta fal, dokąd płyną. Daje im przestrzeń, by odnalazły brzeg."];
- const bottlePhoto=photo.getAttribute('src');
  const photos=[
-  {src:bottlePhoto,alt:'Butelka z listem na morskim brzegu — fotografia SZEPTU'},
-  {src:'./szept-zachod.jpg',alt:'Zachód słońca nad morzem i butelka z listem'},
-  {src:'./szept-morze.png',alt:'Morskie fale w granatowo-złotym klimacie SZEPTU'},
-  {src:'./szept-fale.jpg',alt:'Światło i fale w morskim pejzażu SZEPTU'},
-  {src:'./szept-podglad-20261127.jpg',alt:'Butelka z listem o zachodzie słońca'}
+  {src:'./szept-zachod.jpg',alt:'Butelka z listem na morskim brzegu o zachodzie słońca'},
+  {src:'./szept-foto-ksiezyc.jpg',alt:'Pełnia księżyca odbijająca się w granatowym morzu'},
+  {src:'./szept-foto-mgla.jpg',alt:'Mglisty brzeg morza o błękitnym zmierzchu'},
+  {src:'./szept-foto-gwiazdy.jpg',alt:'Rozgwieżdżone niebo nad spokojnym morzem'},
+  {src:'./szept-foto-zmierzch.jpg',alt:'Fale rozświetlone złotym i różowym światłem zmierzchu'}
  ];
- const dayNumber=iso=>{
-  const parts=iso.split('-').map(Number);
-  return Math.floor(Date.UTC(parts[0],parts[1]-1,parts[2])/86400000);
- };
+ const dayNumber=iso=>{const parts=iso.split('-').map(Number);return Math.floor(Date.UTC(parts[0],parts[1]-1,parts[2])/86400000);};
  let lastDate='';
  function update(){
   const now=new Date();
@@ -1501,19 +1515,15 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
    lastDate=iso;
    const day=dayNumber(iso);
    const quote=quotes[((day%quotes.length)+quotes.length)%quotes.length];
-   quoteEl.style.animation='none';
-   void quoteEl.offsetWidth;
-   quoteEl.textContent=quote;
-   quoteEl.style.animation='';
+   quoteEl.style.animation='none';void quoteEl.offsetWidth;quoteEl.textContent=quote;quoteEl.style.animation='';
    quoteDateEl.textContent='Cytat przypisany do dnia: '+dateFmt.format(now);
    const selected=photos[((day%photos.length)+photos.length)%photos.length];
-   photo.style.opacity='0';
-   photo.addEventListener('load',()=>{photo.style.opacity='1';},{once:true});
-   photo.src=selected.src;
-   photo.alt=selected.alt;
-   photo.style.transition='opacity .7s ease';
-   const banner=document.querySelector('#home .sea-banner');
-   if(banner)banner.setAttribute('aria-label',selected.alt);
+   dailyPhoto.classList.add('is-changing');
+   const nextImage=new Image();
+   nextImage.onload=()=>{dailyPhoto.src=selected.src;dailyPhoto.alt=selected.alt;dailyPhoto.classList.remove('is-changing');};
+   nextImage.onerror=()=>{dailyPhoto.classList.remove('is-changing');};
+   nextImage.src=selected.src;
+   if(photoCaption)photoCaption.textContent='Fotografia dnia • '+dateFmt.format(now)+' • wspólna dla wszystkich odwiedzających SZEPT';
   }
  }
  update();
