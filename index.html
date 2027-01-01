@@ -569,6 +569,15 @@ footer{background:#f1e9dd!important;border-top:1px solid #dfd2c0!important;color
 #home a[href="./szept-na-dzis.html"] strong{color:#203754!important}
 #home a[href="./szept-na-dzis.html"] span{color:#647188!important}
 #home a[href="./szept-na-dzis.html"] span:first-child,#home a[href="./szept-na-dzis.html"] span:last-child{color:#98701e!important}
+
+/* Kalendarz SZEPTU — jasna, kremowa oprawa */
+.szept-calendar-card{max-width:900px;margin:22px auto 0;padding:22px clamp(16px,3vw,30px);border:1px solid #e1d4c1;border-radius:16px;background:linear-gradient(145deg,#fffdf8,#f4eee4 72%,#eef1e8);text-align:left;box-shadow:0 12px 30px rgba(50,40,25,.07)}
+.szept-calendar-card .szept-calendar-kicker{display:block;color:#96733d;font-size:10px;font-weight:800;letter-spacing:2px;text-align:center}
+.szept-calendar-card h2{margin:10px 0 8px;color:#26364b;font:clamp(22px,3vw,29px)/1.2 Georgia,serif;text-align:center}
+.szept-calendar-card p{margin:8px 0;color:#586477;font-size:14px;line-height:1.7;text-align:center}
+.szept-calendar-card .szept-calendar-thought{margin-top:13px;padding-top:13px;border-top:1px solid #d8cbb8;color:#8a6b3f;font:italic 15px/1.6 Georgia,serif}
+.szept-calendar-card .szept-calendar-date{display:block;margin-top:12px;color:#788397;font-size:10px;letter-spacing:.7px;text-align:center}
+@media(max-width:700px){.szept-calendar-card{padding:18px 15px;margin-top:16px}}
 </style>
 
 </head>
@@ -673,6 +682,14 @@ footer{background:#f1e9dd!important;border-top:1px solid #dfd2c0!important;color
     <span class="szept-daily-eyebrow" id="szeptReflectionEyebrow">🌙 REFLEKSJA NA WIECZÓR</span>
     <blockquote id="szeptEveningQuote" aria-live="polite">Zanim zamkniesz dzień, pozwól sobie na chwilę ciszy.</blockquote>
     <p id="szeptReflectionCaption">Nie wszystko musi być dziś rozwiązane. Niektóre odpowiedzi dojrzewają w spokoju.</p>
+
+
+   <section class="szept-calendar-card" aria-label="Kalendarz ciekawostek i nietypowych świąt" aria-live="polite">
+    <span class="szept-calendar-kicker">✦ KARTKA Z KALENDARZA SZEPTU ✦</span>
+    <h2 id="szeptCalendarTitle">Czy wiesz, że dziś…?</h2>
+    <p id="szeptCalendarDescription">Codziennie czeka tu na Ciebie ciekawostka, ważne święto albo mały powód do uśmiechu.</p>
+    <p class="szept-calendar-thought" id="szeptCalendarThought">Znajdź dziś chwilę na coś dobrego.</p>
+    <span class="szept-calendar-date" id="szeptCalendarDate">CIEKAWOSTKA DNIA</span>
    </section>
   </section>
   <a href="./szept-na-dzis.html" aria-label="Otwórz Księgę Szeptów" style="display:flex;align-items:center;gap:18px;max-width:760px;margin:20px auto 26px;padding:12px 18px 12px 12px;border:1px solid #bfa36a88;border-radius:16px;overflow:hidden;background:linear-gradient(120deg,#14223d,#0a1428);box-shadow:0 10px 28px #02061144;text-decoration:none;color:#f4f0e7">
@@ -1679,19 +1696,112 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   'Co już mam, a czego czasem nie dostrzegam, bo zbyt mocno patrzę na to, czego mi brakuje?',
  ];
  const morningPhotos=[
-  {src:'./krajobraz-04.jpg',alt:'Złoty świt nad spokojnym jeziorem — nowy początek i nadzieja'},
-  {src:'./krajobraz-03.jpg',alt:'Jasna zielona dolina — spokój i rozwój'},
-  {src:'./krajobraz-01.jpg',alt:'Kwitnąca łąka w miękkim świetle — wdzięczność i światło'},
-  {src:'./krajobraz-09.jpg',alt:'Wiosenny brzeg jeziora — równowaga i oddech'},
-  {src:'./krajobraz-02.jpg',alt:'Ciepły poranek nad wodą — cisza i wytrwałość'}
+  {src:'./szept-nadzieja-poranek.png',alt:'Złoty świt nad mglistymi wzgórzami — krajobraz nadziei i nowego początku'},
+  {src:'./szept-nowy-poczatek.png',alt:'Poranna ścieżka przez kwitnącą łąkę — światło i nowy początek'}
  ];
  const eveningPhotos=[
-  {src:'./krajobraz-05.jpg',alt:'Wieczorne niebo nad spokojnym jeziorem — ukojenie i odpuszczenie'},
-  {src:'./krajobraz-06.jpg',alt:'Księżyc nad cichą wodą — wspomnienia i refleksja'},
-  {src:'./krajobraz-07.jpg',alt:'Rozgwieżdżone niebo nad wodą — cisza i odpoczynek'},
-  {src:'./krajobraz-08.jpg',alt:'Granatowy zmierzch i pierwsze gwiazdy — wdzięczność i spokój'}
+  {src:'./szept-ukojenie-wieczor.png',alt:'Spokojne morze o zmierzchu pod księżycem — ukojenie i odpoczynek'}
  ];
  const dayNumber=iso=>{const parts=iso.split('-').map(Number);return Math.floor(Date.UTC(parts[0],parts[1]-1,parts[2])/86400000);};
+ const calendarTitle=document.getElementById('szeptCalendarTitle');
+ const calendarDescription=document.getElementById('szeptCalendarDescription');
+ const calendarThought=document.getElementById('szeptCalendarThought');
+ const calendarDate=document.getElementById('szeptCalendarDate');
+ const calendarDays={
+  '01-04':['Światowy Dzień Braille’a','Louis Braille opracował system wypukłych znaków, który otworzył osobom niewidomym drogę do samodzielnego czytania i pisania.','Dostępność zaczyna się od zauważenia potrzeb drugiego człowieka.'],
+  '01-21':['Dzień Babci','To dobra okazja, by zadzwonić, odwiedzić babcię albo przypomnieć sobie ciepłą chwilę spędzoną razem.','Czasem najpiękniejszym prezentem jest obecność.'],
+  '01-22':['Dzień Dziadka','Święto dziadków przypomina o rodzinnych historiach, doświadczeniu i mądrości przekazywanej między pokoleniami.','Zapytaj dziś bliską osobę o wspomnienie, którego jeszcze nie znasz.'],
+  '02-04':['Światowy Dzień Walki z Rakiem','Dzień poświęcony profilaktyce, świadomości, wsparciu pacjentów i ich bliskich. Wczesne rozpoznanie i dostęp do opieki mają znaczenie.','Wspierajmy bez oceniania. Uważność i obecność są ważne.'],
+  '02-09':['Międzynarodowy Dzień Pizzy','Pizza ma wiele regionalnych odmian, a jej współczesna popularność rozeszła się z Włoch na cały świat.','Niech dziś znajdzie się miejsce na małą przyjemność.'],
+  '02-14':['Walentynki','To dzień kojarzony z miłością, ale ciepłe słowo można podarować także przyjacielowi, rodzinie i samemu sobie.','Życzliwość nie potrzebuje specjalnej daty.'],
+  '02-17':['Światowy Dzień Kota','Koty przesypiają dużą część doby, a ich mruczenie często kojarzy się ludziom ze spokojem i bliskością.','Podaruj dziś trochę czułości — człowiekowi lub zwierzakowi.'],
+  '02-21':['Międzynarodowy Dzień Języka Ojczystego','UNESCO ustanowiło ten dzień, by podkreślać znaczenie różnorodności językowej i ochrony języków.','Jedno dobre słowo potrafi zostać w pamięci na długo.'],
+  '03-08':['Dzień Kobiet','To okazja do docenienia kobiet, ich pracy, odwagi, talentów i codziennego wkładu w życie społeczne.','Wdzięczność warto wyrażać konkretnie i szczerze.'],
+  '03-20':['Międzynarodowy Dzień Szczęścia','ONZ ustanowiła ten dzień, by zwrócić uwagę na dobrostan i jakość życia ludzi.','Zauważ dziś jedną małą rzecz, która daje Ci radość.'],
+  '03-21':['Światowy Dzień Zespołu Downa','Data 21.03 symbolicznie nawiązuje do trisomii 21. To dzień akceptacji, widoczności i praw osób z zespołem Downa.','Różnorodność nie odbiera nikomu prawa do szacunku i przynależności.'],
+  '03-21b':['Międzynarodowy Dzień Lasów','Lasy są domem wielu gatunków, magazynują węgiel, chronią glebę i pomagają regulować obieg wody.','Zadbaj dziś o kawałek przyrody — nawet najmniejszy.'],
+  '03-22':['Światowy Dzień Wody','Woda jest niezbędna dla życia, zdrowia, rolnictwa i ekosystemów. Dostęp do bezpiecznej wody nie jest równy na całym świecie.','Doceniaj to, co wydaje się oczywiste, dopóki jest dostępne.'],
+  '04-02':['Światowy Dzień Świadomości Autyzmu','To dzień budowania wiedzy o autyzmie, neuroróżnorodności, potrzebach i prawach osób autystycznych.','Zamiast zakładać, zapytaj, czego druga osoba potrzebuje.'],
+  '04-07':['Światowy Dzień Zdrowia','Światowa Organizacja Zdrowia obchodzi ten dzień, by zwracać uwagę na ważne zagadnienia zdrowia publicznego.','Troska o zdrowie obejmuje także odpoczynek i życzliwość wobec siebie.'],
+  '04-22':['Międzynarodowy Dzień Matki Ziemi','To przypomnienie o ochronie środowiska, klimatu i różnorodności biologicznej.','Małe codzienne wybory również mają znaczenie.'],
+  '04-23':['Światowy Dzień Książki i Praw Autorskich','Data wiąże się z tradycją literacką i promocją czytelnictwa oraz poszanowania pracy twórców.','Otwórz dziś książkę i pozwól myślom powędrować dalej.'],
+  '05-02':['Dzień Flagi Rzeczypospolitej Polskiej','Biel i czerwień są barwami narodowymi Polski. To dzień przypominający o symbolach i wspólnej historii.','Pamięć o korzeniach może iść w parze z otwartością.'],
+  '05-03':['Święto Konstytucji 3 Maja','Upamiętnia uchwalenie w 1791 roku Konstytucji 3 maja — jednego z ważnych wydarzeń polskiej historii.','Wolność i odpowiedzialność potrzebują siebie nawzajem.'],
+  '05-15':['Międzynarodowy Dzień Rodzin','ONZ ustanowiła ten dzień, by podkreślać rolę rodzin i różnorodnych więzi opiekuńczych.','Rodzinę budują troska, bezpieczeństwo i wzajemny szacunek.'],
+  '05-20':['Światowy Dzień Pszczół','Pszczoły i inne zapylacze odgrywają ważną rolę w przyrodzie oraz produkcji żywności.','Zostawmy przyrodzie miejsce, by mogła rozkwitać.'],
+  '06-01':['Dzień Dziecka','To dzień przypominający o prawach dzieci, ich bezpieczeństwie, rozwoju i potrzebie beztroskiej zabawy.','Dzieci potrzebują przede wszystkim uwagi, szacunku i bezpieczeństwa.'],
+  '06-05':['Światowy Dzień Środowiska','Obchodzony pod auspicjami ONZ dzień zachęca do działania na rzecz ochrony naszej planety.','Zrób dziś jeden mały krok dla wspólnego domu.'],
+  '06-08':['Światowy Dzień Oceanów','Oceany wpływają na klimat, są domem ogromnej liczby organizmów i mają kluczowe znaczenie dla życia na Ziemi.','Wielkie zmiany zaczynają się od uważnych wyborów.'],
+  '06-21':['Światowy Dzień Żyrafy','Żyrafa jest najwyższym żyjącym zwierzęciem lądowym. Jej charakterystyczny wzór plam jest indywidualny.','Spójrz dziś na świat z innej perspektywy.'],
+  '07-07':['Światowy Dzień Czekolady','Czekolada powstaje z ziaren kakaowca. Dawne kultury Mezoameryki przygotowywały z kakao napoje na długo przed tabliczką, jaką znamy dziś.','Odrobina słodyczy i chwila odpoczynku też mają swoje miejsce.'],
+  '07-30':['Międzynarodowy Dzień Przyjaźni','ONZ podkreśla rolę przyjaźni między ludźmi, społecznościami i narodami w budowaniu pokoju.','Napisz dziś do kogoś, o kim dawno nie było słychać.'],
+  '08-12':['Międzynarodowy Dzień Młodzieży','To okazja do rozmowy o możliwościach, prawach i wyzwaniach młodych ludzi na świecie.','Warto słuchać młodych — ich pomysły współtworzą przyszłość.'],
+  '08-19':['Światowy Dzień Fotografii','Fotografia pozwala zatrzymać chwilę, opowiedzieć historię i spojrzeć uważniej na codzienność.','Zatrzymaj dziś w pamięci jeden piękny szczegół.'],
+  '09-08':['Międzynarodowy Dzień Alfabetyzacji','UNESCO przypomina o znaczeniu umiejętności czytania i pisania oraz dostępie do edukacji.','Wiedza rośnie, kiedy się nią dzielimy.'],
+  '09-13':['Międzynarodowy Dzień Czekolady','Ta data jest często obchodzona jako dzień czekolady, choć w różnych krajach spotyka się także inne daty tego słodkiego święta.','Niech dzisiejsza radość będzie prosta i bez pośpiechu.'],
+  '09-21':['Międzynarodowy Dzień Pokoju','ONZ ustanowiła ten dzień jako wezwanie do niestosowania przemocy i wzmacniania pokoju.','Pokój zaczyna się także od sposobu, w jaki rozmawiamy.'],
+  '09-27':['Światowy Dzień Turystyki','To dzień zwracający uwagę na znaczenie podróży, poznawania kultur i odpowiedzialnej turystyki.','Nie trzeba jechać daleko, by odkryć coś nowego.'],
+  '10-01':['Międzynarodowy Dzień Kawy','Kawa jest jednym z najczęściej spożywanych napojów na świecie, a jej smak i sposób parzenia różnią się w zależności od miejsca.','Zwolnij na kilka minut i wypij coś dobrego bez pośpiechu.'],
+  '10-04':['Światowy Dzień Zwierząt','Dzień przypomina o dobrostanie zwierząt, odpowiedzialnej opiece i ochronie gatunków.','Empatia obejmuje także tych, którzy nie mówią ludzkim głosem.'],
+  '10-10':['Światowy Dzień Zdrowia Psychicznego','To okazja do rozmowy o dobrostanie psychicznym, przeciwdziałaniu stygmatyzacji i dostępie do wsparcia.','Proszenie o pomoc jest oznaką troski o siebie, nie słabości.'],
+  '10-15':['Światowy Dzień Mycia Rąk','Prosta czynność, jak mycie rąk wodą z mydłem, pomaga ograniczać rozprzestrzenianie się wielu infekcji.','Najprostsze nawyki potrafią chronić naprawdę skutecznie.'],
+  '10-16':['Światowy Dzień Żywności','FAO zwraca uwagę na bezpieczeństwo żywnościowe, głód i potrzebę bardziej zrównoważonych systemów żywnościowych.','Doceniaj jedzenie i pamiętaj o tych, którzy mają do niego trudniejszy dostęp.'],
+  '10-31':['Halloween','Zwyczaj przebierania się i opowieści o duchach ma różne korzenie i współczesne formy w wielu krajach.','Czasem odrobina zabawy pomaga spojrzeć na codzienność z dystansem.'],
+  '11-13':['Światowy Dzień Życzliwości','To dobry moment, by przypomnieć sobie, że życzliwość może być bardzo prosta: uśmiech, cierpliwość, pomoc lub dobre słowo.','Podaruj dziś komuś życzliwość bez oczekiwania na rewanż.'],
+  '11-20':['Światowy Dzień Dziecka','Data upamiętnia przyjęcie ważnych dokumentów ONZ dotyczących praw dziecka i zachęca do ich ochrony.','Każde dziecko zasługuje na bezpieczeństwo, głos i szacunek.'],
+  '11-21':['Światowy Dzień Telewizji','ONZ ustanowiła ten dzień, by zwrócić uwagę na rolę mediów audiowizualnych w przekazywaniu informacji.','Wybieraj treści, które uczą, inspirują albo pozwalają odpocząć.'],
+  '11-25':['Międzynarodowy Dzień Eliminacji Przemocy wobec Kobiet','To dzień zwracający uwagę na przeciwdziałanie przemocy wobec kobiet i dziewcząt oraz potrzebę realnej ochrony i wsparcia.','Bezpieczeństwo i szacunek są prawem, nie przywilejem.'],
+  '12-03':['Międzynarodowy Dzień Osób z Niepełnosprawnościami','ONZ promuje tego dnia równe prawa, dostępność i pełne uczestnictwo osób z niepełnosprawnościami w życiu społecznym.','Dostępność to wspólna odpowiedzialność — projektujmy świat dla wszystkich.'],
+  '12-05':['Międzynarodowy Dzień Wolontariusza','To okazja do docenienia osób, które poświęcają swój czas i umiejętności, by wspierać innych.','Dobro często zaczyna się od decyzji: mogę pomóc.'],
+  '12-10':['Dzień Praw Człowieka','10 grudnia upamiętnia przyjęcie Powszechnej Deklaracji Praw Człowieka w 1948 roku.','Godność człowieka nie zależy od pochodzenia, przekonań ani sytuacji.'],
+  '12-24':['Wigilia','W polskiej tradycji wieczór wigilijny jest czasem spotkań, dzielenia się opłatkiem i składania życzeń.','Niech przy stole znajdzie się miejsce także na wyrozumiałość.'],
+  '12-25':['Boże Narodzenie','Święta Bożego Narodzenia są dla chrześcijan pamiątką narodzin Jezusa, a dla wielu osób także czasem rodzinnych spotkań.','Niech bliskość będzie ważniejsza niż perfekcja.'],
+  '12-31':['Sylwester','Ostatni dzień roku jest okazją do podsumowań, ale nie trzeba rozliczać się z każdej chwili.','Podziękuj sobie za drogę, którą udało Ci się przejść.']
+ };
+ const dailyPrompts=[
+  ['Dzień małych odkryć','Znajdź dziś jedną rzecz, której wcześniej nie zauważałeś: detal na niebie, ciekawy kształt liścia albo miły gest.','Uważność potrafi zamienić zwykły dzień w małą przygodę.'],
+  ['Dzień dobrego słowa','Powiedz komuś coś miłego i konkretnego. Szczery komplement może poprawić komuś nastrój na długo.','Słowa nic nie ważą, a potrafią wiele unieść.'],
+  ['Dzień przerwy od pośpiechu','Spróbuj przez kilka minut robić tylko jedną rzecz. Bez przeskakiwania między zadaniami i bez sprawdzania telefonu.','Nie wszystko, co ważne, musi wydarzyć się szybko.'],
+  ['Dzień wdzięczności','Przypomnij sobie trzy drobiazgi, które dziś były dobre — nawet jeśli dzień nie należał do łatwych.','Wdzięczność nie zaprzecza trudnościom. Pomaga dostrzec także światło.'],
+  ['Dzień uśmiechu','Uśmiech bywa prostym sposobem na nawiązanie życzliwego kontaktu. Podaruj go komuś, jeśli masz na to przestrzeń.','Nie musisz mieć idealnego dnia, by podarować komuś odrobinę ciepła.'],
+  ['Dzień ciekawości','Zadaj dziś jedno pytanie, na które naprawdę chcesz poznać odpowiedź. Ciekawość pomaga nam się uczyć przez całe życie.','Świat wciąż ma przed Tobą coś nowego do odkrycia.'],
+  ['Dzień małej przyjemności','Zrób coś drobnego, co sprawia Ci radość: zaparz herbatę, posłuchaj ulubionej piosenki albo wyjdź na krótki spacer.','Radość nie musi być wielka, żeby była prawdziwa.'],
+  ['Dzień telefonu do bliskiej osoby','Odezwij się do kogoś, z kim dawno nie rozmawiałeś. Czasem wystarczy krótkie: „Co u Ciebie?”.','Bliskość często zaczyna się od jednego połączenia.'],
+  ['Dzień spaceru','Przejdź się choć przez kilka minut i zwróć uwagę na dźwięki, zapachy oraz kolory wokół.','Każdy krok może być małym powrotem do siebie.'],
+  ['Dzień porządku w jednej szufladzie','Wybierz mały fragment przestrzeni i uporządkuj go bez presji, że musisz zrobić wszystko.','Mały porządek na zewnątrz czasem przynosi oddech w środku.'],
+  ['Dzień muzyki','Posłuchaj utworu, który przywołuje dobre wspomnienie, albo odkryj coś zupełnie nowego.','Niektóre emocje najłatwiej odnajdują drogę przez muzykę.'],
+  ['Dzień książki na kilka stron','Przeczytaj kilka stron książki lub krótkiego tekstu, który Cię ciekawi. Nie musisz kończyć całego rozdziału.','Każda przeczytana strona może otworzyć nowe okno.'],
+  ['Dzień życzliwości dla siebie','Zauważ, jak do siebie mówisz. Spróbuj zastąpić surową ocenę słowami, które powiedziałbyś przyjacielowi.','Ty także zasługujesz na własną łagodność.'],
+  ['Dzień dzielenia się','Podziel się czymś, co może komuś pomóc: wiedzą, przepisem, poleceniem albo chwilą uwagi.','Dobro rośnie, kiedy krąży między ludźmi.'],
+  ['Dzień patrzenia w niebo','Spójrz dziś na chmury, światło lub gwiazdy. Nie trzeba znać nazw konstelacji, by poczuć zachwyt.','Czasem wystarczy podnieść wzrok, by złapać oddech.'],
+  ['Dzień odpoczynku bez wyrzutów','Znajdź chwilę odpoczynku i nie traktuj jej jak nagrody, na którą trzeba zasłużyć.','Odpoczynek jest potrzebą, nie nagrodą.'],
+  ['Dzień nowych smaków','Spróbuj czegoś nowego albo przypomnij sobie smak, który kojarzy Ci się z dobrym wspomnieniem.','Małe doświadczenia potrafią ożywić codzienność.'],
+  ['Dzień wspomnienia','Przywołaj dobre wspomnienie i zapisz jedno zdanie o tym, dlaczego jest dla Ciebie ważne.','To, co piękne, może nadal ogrzewać teraźniejszość.'],
+  ['Dzień roślin','Podlej roślinę, obejrzyj pąki albo zauważ zieleń podczas drogi. Przyroda przypomina o cierpliwości.','Wzrost często odbywa się po cichu.'],
+  ['Dzień cierpliwości','W jednej sytuacji spróbuj dziś dać sobie i innym trochę więcej czasu.','Nie wszystko zakwita w tym samym momencie.'],
+  ['Dzień śmiechu','Obejrzyj coś zabawnego albo przypomnij sobie historię, która zawsze wywołuje uśmiech.','Śmiech nie rozwiązuje wszystkiego, ale czasem dodaje sił.'],
+  ['Dzień bez porównywania','Przez jeden dzień zauważ, kiedy porównujesz swoją drogę z cudzą, i wróć myślą do własnego tempa.','Twoja droga nie musi wyglądać jak czyjaś.'],
+  ['Dzień dobrego pytania','Zapytaj bliską osobę, co ostatnio sprawiło jej radość. Posłuchaj odpowiedzi bez pośpiechu.','Uważne słuchanie jest piękną formą troski.'],
+  ['Dzień małego celu','Wybierz jedną niewielką rzecz, którą możesz dziś dokończyć, i pozwól sobie poczuć satysfakcję.','Wielkie drogi składają się z małych kroków.'],
+  ['Dzień herbaty','Przygotuj ulubioną herbatę i przez chwilę skup się tylko na jej zapachu i cieple kubka.','Zatrzymanie może zmieścić się w jednej filiżance.'],
+  ['Dzień dobrego uczynku','Zrób mały dobry uczynek, nawet jeśli nikt go nie zauważy.','Dobro ma wartość także wtedy, gdy pozostaje ciche.'],
+  ['Dzień kreatywności','Narysuj coś, zanotuj myśl, zrób zdjęcie albo spróbuj stworzyć coś bez oceniania efektu.','Nie wszystko musi być doskonałe, by było Twoje.'],
+  ['Dzień oddechu','Zatrzymaj się na chwilę i weź kilka spokojnych, naturalnych oddechów. Daj ciału sygnał, że może zwolnić.','Wróć do chwili, która właśnie trwa.'],
+  ['Dzień docenienia pracy','Zauważ wysiłek swój lub kogoś innego. Konkretne „dziękuję” potrafi wiele znaczyć.','Docenienie pomaga dostrzec człowieka za codziennym zadaniem.'],
+  ['Dzień ciekawostki','Dowiedz się dziś jednej nowej rzeczy o miejscu, zwierzęciu, historii lub zjawisku, które Cię interesuje.','Ciekawość utrzymuje otwarte drzwi do świata.'],
+  ['Dzień łagodnego początku','Jeśli coś nie poszło po Twojej myśli, spróbuj zacząć jeszcze raz od małego kroku.','Nowy początek nie potrzebuje poniedziałku ani pierwszego dnia miesiąca.']
+ ];
+ function renderCalendar(iso){
+  if(!calendarTitle||!calendarDescription||!calendarThought||!calendarDate)return;
+  const md=iso.slice(5), entry=calendarDays[md];
+  const dayIndex=dayNumber(iso)-dayNumber(iso.slice(0,4)+'-01-01');
+  const item=entry||dailyPrompts[((dayIndex%dailyPrompts.length)+dailyPrompts.length)%dailyPrompts.length];
+  calendarTitle.textContent=entry?item[0]+' ✨':item[0]+' ✨';
+  calendarDescription.textContent=item[1];
+  calendarThought.textContent='Szept na dziś: '+item[2];
+  calendarDate.textContent=(entry?'KARTKA Z KALENDARZA • ':'MAŁA INSPIRACJA DNIA • ')+iso;
+ }
+
  // Refleksje przypisane do konkretnych dat. Działają automatycznie według czasu polskiego.
  const specialDays={
   '01-01':{title:'✨ NOWY ROK',morning:'Nowy rok nie musi zaczynać się od wielkich postanowień. Może zacząć się od jednej dobrej decyzji: potraktuj siebie z większą czułością.',evening:'Pierwszy dzień nowego roku dobiega końca. Nie pytaj tylko, co osiągniesz — zapytaj też, jak chcesz się czuć, idąc przez ten rok.',questionMorning:'Co chcę zaprosić do swojego życia w tym roku, a czemu pozwolę odejść?',questionEvening:'Jaki mały moment dzisiejszego dnia chcę zabrać ze sobą w nowy rok?'},
@@ -1757,6 +1867,7 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   const now=new Date(),iso=isoFmt.format(now),hour=Number(hourFmt.format(now));
   const evening=hour>=18||hour<6;
   const key=iso+'-'+(evening?'evening':'morning');
+  renderCalendar(iso);
   dateEl.textContent=dateFmt.format(now);
   clockEl.textContent=clockFmt.format(now);
   clockEl.dateTime=iso+'T'+clockFmt.format(now);
