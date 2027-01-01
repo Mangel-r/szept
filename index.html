@@ -1513,33 +1513,63 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
  if(!dateEl||!clockEl||!quoteEl||!quoteDateEl||!dailyPhoto)return;
 
  const zone='Europe/Warsaw';
- const dateFmt=new Intl.DateTimeFormat('pl-PL',{timeZone:zone,day:'numeric',month:'long',year:'numeric'});
+ const dateFmt=new Intl.DateTimeFormat('pl-PL',{timeZone:zone,weekday:'long',day:'numeric',month:'long',year:'numeric'});
  const clockFmt=new Intl.DateTimeFormat('pl-PL',{timeZone:zone,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'});
  const hourFmt=new Intl.DateTimeFormat('en-GB',{timeZone:zone,hour:'2-digit',hourCycle:'h23'});
  const isoFmt=new Intl.DateTimeFormat('en-CA',{timeZone:zone,year:'numeric',month:'2-digit',day:'2-digit'});
  const morningQuotes=[
-  "Nie musisz dziś zrobić wszystkiego. Wystarczy jeden dobry krok i odrobina wiary w siebie.",
-  "Niech poranek przypomni Ci, że nawet po długiej nocy światło wraca po cichu.",
-  "Zacznij dzień łagodnie. Twoje serce także zasługuje na dobry początek.",
-  "Każdy świt przynosi nową przestrzeń. Wypełnij ją tym, co naprawdę ważne.",
-  "Nie porównuj swojej drogi z cudzą. Każdy kwiat ma własną porę rozkwitu.",
-  "Dziś możesz wybrać spokój, nawet jeśli świat będzie mówił głośniej."
+  'Nie musisz znać całej drogi. Wystarczy, że zrobisz dziś pierwszy krok w stronę tego, co daje Ci światło.',
+  'Poranek nie pyta, czy wczoraj było łatwo. Przynosi cichą szansę, by spróbować jeszcze raz.',
+  'Zanim świat upomni się o Twoją uwagę, podaruj kilka chwil własnemu sercu.',
+  'Nie mierz wartości dnia liczbą wykonanych zadań. Czasem największym osiągnięciem jest zachować spokój.',
+  'Pozwól sobie rozkwitać we własnym tempie. Nie wszystko, co piękne, musi spieszyć się do światła.',
+  'Dziś nie musisz być doskonały. Bądź obecny — to często więcej, niż myślisz.',
+  'Niech pierwsza myśl będzie łagodna, a pierwszy krok niech prowadzi ku czemuś dobremu.',
+  'Każdy świt przypomina, że nawet po najdłuższej nocy można odnaleźć jasność.',
+  'Zabierz ze sobą tylko to, co pomaga Ci iść. Resztę możesz zostawić za progiem wczoraj.',
+  'Nie odkładaj czułości na wyjątkową okazję. Zacznij od sposobu, w jaki dziś potraktujesz siebie.',
+  'Może właśnie dziś wydarzy się coś małego, co po czasie okaże się bardzo ważne.',
+  'Oddychaj spokojnie. Nie musisz doganiać świata — możesz iść własnym rytmem.',
  ];
  const eveningQuotes=[
-  "Nie oceniaj całego swojego życia przez pryzmat jednego trudnego dnia. Odpocznij.",
-  "Nie wszystko, co dziś było ciężkie, musi zostać z Tobą na noc. Pozwól temu odpłynąć.",
-  "Czasem największą odwagą jest odłożyć troski i dać sobie prawo do odpoczynku.",
-  "Zamknij dzień wdzięcznością za choćby jedną małą chwilę, która była dobra.",
-  "Nie każda odpowiedź przychodzi od razu. Niektóre odnajdujemy dopiero w ciszy.",
-  "To, czego nie udało się dziś zrobić, może poczekać. Ty nie musisz być zawsze silna."
+  'Nie oceniaj całego swojego życia przez pryzmat jednego trudnego dnia. Odpocznij.',
+  'Nie wszystko, co dziś było ciężkie, musi zostać z Tobą na noc. Pozwól temu odpłynąć.',
+  'Czasem największą odwagą jest odłożyć troski i dać sobie prawo do odpoczynku.',
+  'Zamknij dzień wdzięcznością za choćby jedną małą chwilę, która była dobra.',
+  'Nie każda odpowiedź przychodzi od razu. Niektóre odnajdujemy dopiero w ciszy.',
+  'To, czego nie udało się dziś zrobić, może poczekać. Ty nie musisz być zawsze silny.',
+  'Nie zabieraj do snu wszystkich dzisiejszych ciężarów. Jutro możesz spojrzeć na nie z innego brzegu.',
+  'Wieczór nie jest rachunkiem sumienia. Jest miejscem, w którym możesz na chwilę po prostu być.',
+  'Nawet jeśli dziś zabrakło słów, Twoje milczenie także miało prawo opowiedzieć swoją historię.',
+  'Odpuść sobie to, czego nie dało się zmienić. Niech noc otuli to, czego jeszcze nie rozumiesz.',
+  'Nie wszystko musi mieć zakończenie przed północą. Niektóre sprawy mogą spokojnie poczekać na świt.',
+  'Zamknij oczy z myślą, że zrobiłeś tyle, ile potrafiłeś w okolicznościach, które miałeś.',
  ];
  const reflections=[
-  "Co dziś było dla mnie naprawdę ważne — i czy znalazłam dla tego miejsce?",
-  "Czy powiedziałam dziś sobie choć jedno dobre słowo?",
-  "Którą troskę mogę odłożyć, choćby tylko na tę jedną noc?",
-  "Jaki drobiazg przyniósł mi dziś spokój lub ciepło?",
-  "Czego nauczył mnie ten dzień, nawet jeśli nie był łatwy?",
-  "Komu i za co chciałabym dziś w myślach podziękować?"
+  'Co dziś było dla mnie naprawdę ważne — i czy znalazłem dla tego miejsce?',
+  'Czy powiedziałem dziś sobie choć jedno dobre słowo?',
+  'Którą troskę mogę odłożyć, choćby tylko na tę jedną noc?',
+  'Jaki drobiazg przyniósł mi dziś spokój lub ciepło?',
+  'Czego nauczył mnie ten dzień, nawet jeśli nie był łatwy?',
+  'Komu i za co chciałbym dziś w myślach podziękować?',
+  'W którym momencie poczułem, że naprawdę jestem sobą?',
+  'Czy jest coś, co powinienem sobie wybaczyć, zamiast nosić to kolejny dzień?',
+  'Co dziś przemilczałem, choć moje serce chciało zostać usłyszane?',
+  'Jakie wspomnienie z dzisiejszego dnia chcę zachować na dłużej?',
+  'Co mogę zostawić za sobą, żeby jutro obudzić się z lżejszym sercem?',
+  'Czy dałem sobie dziś prawo do odpoczynku, niedoskonałości i bycia człowiekiem?',
+ ];
+ const morningReflections=[
+  'Zanim ruszę w dzień: czego dziś najbardziej potrzebuje moje serce — odwagi, cierpliwości, a może zwykłej łagodności?',
+  'Jaką jedną rzecz mogę dziś zrobić uważniej, zamiast próbować zrobić wszystko?',
+  'Co chcę dziś pielęgnować w sobie, nawet jeśli nikt inny tego nie zauważy?',
+  'Komu mogę podarować dobre słowo — również sobie?',
+  'Co byłoby dziś małym, ale prawdziwym krokiem w stronę życia, którego pragnę?',
+  'Czy potrafię zostawić wczoraj tam, gdzie jego miejsce, i dać dzisiejszemu dniu własną szansę?',
+  'Jak chcę się czuć wieczorem, kiedy spojrzę na ten dzień z perspektywy?',
+  'Na co chcę dziś znaleźć czas, zanim pochłonie mnie pośpiech?',
+  'Jaką myśl mogę dziś zamienić na bardziej życzliwą i prawdziwą?',
+  'Co już mam, a czego czasem nie dostrzegam, bo zbyt mocno patrzę na to, czego mi brakuje?',
  ];
  const morningPhotos=[
   {src:'./poranek-01.jpg',alt:'Spokojny morski krajobraz o poranku'},
@@ -1566,6 +1596,57 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   {src:'./wieczor-10.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'}
  ];;
  const dayNumber=iso=>{const parts=iso.split('-').map(Number);return Math.floor(Date.UTC(parts[0],parts[1]-1,parts[2])/86400000);};
+ // Refleksje przypisane do konkretnych dat. Działają automatycznie według czasu polskiego.
+ const specialDays={
+  '01-01':{title:'✨ NOWY ROK',morning:'Nowy rok nie musi zaczynać się od wielkich postanowień. Może zacząć się od jednej dobrej decyzji: potraktuj siebie z większą czułością.',evening:'Pierwszy dzień nowego roku dobiega końca. Nie pytaj tylko, co osiągniesz — zapytaj też, jak chcesz się czuć, idąc przez ten rok.',questionMorning:'Co chcę zaprosić do swojego życia w tym roku, a czemu pozwolę odejść?',questionEvening:'Jaki mały moment dzisiejszego dnia chcę zabrać ze sobą w nowy rok?'},
+  '02-14':{title:'❤️ DZIEŃ BLISKOŚCI',morning:'Miłość zaczyna się także od codziennych drobiazgów: uważności, obecności i słów, których nie odkładamy na później.',evening:'Pomyśl dziś o osobach, przy których możesz być sobą. Bliskość nie zawsze potrzebuje wielkich gestów.',questionMorning:'Komu mogę dziś okazać czułość — i jak mogę okazać ją sobie?',questionEvening:'Przy kim moje serce może odpocząć?'},
+  '03-08':{title:'🌷 DZIEŃ KOBIET',morning:'Niech dzisiejszy dzień przypomni Ci, że Twoja wartość nie zależy od tego, ile dajesz innym. Ty także zasługujesz na troskę.',evening:'Zatrzymaj się przy tym, co w sobie cenisz. Nie musisz czekać, aż ktoś inny to zauważy.',questionMorning:'Za co chcę dziś docenić siebie?',questionEvening:'Czy dałam sobie dziś tyle życzliwości, ile daję innym?'},
+  '05-26':{title:'🌸 DZIEŃ MATKI',morning:'Dziś pomyśl o miłości, która opiekuje się, pamięta i trwa. Jeśli możesz, podaruj komuś ciepłe słowo.',evening:'Wspomnienia, wdzięczność i tęsknota mogą dziś iść obok siebie. Zrób miejsce na wszystkie uczucia.',questionMorning:'Jakie dobro otrzymane od bliskich noszę w sobie?',questionEvening:'Jakie słowa wdzięczności chciałbym dziś wypowiedzieć?'},
+  '11-01':{title:'🕯️ DZIEŃ PAMIĘCI',morning:'Dziś pamięć może stać się cichym światłem. Wspominaj tych, którzy pozostawili ślad w Twoim sercu.',evening:'Niektóre obecności trwają w nas mimo nieobecności. Daj sobie chwilę na wspomnienie bez pośpiechu.',questionMorning:'Jakie dobro pozostawili we mnie ci, których pamiętam?',questionEvening:'Jakie wspomnienie chcę dziś otulić wdzięcznością?'},
+  '12-24':{title:'⭐ WIGILIA',morning:'Niech dzisiejszy dzień nie musi być idealny. Niech będzie prawdziwy — z miejscem na bliskość, ciszę i zwykłą ludzką czułość.',evening:'W tę wyjątkową noc najważniejsze nie musi być to, co na stole, lecz to, co potrafimy podarować sobie nawzajem.',questionMorning:'Co mogę dziś wnieść do czyjegoś serca: spokój, obecność czy przebaczenie?',questionEvening:'Za jaką obecność jestem dziś najbardziej wdzięczny?'},
+  '12-25':{title:'🎄 BOŻE NARODZENIE',morning:'Niech ten dzień przyniesie choć odrobinę ukojenia. Nie wszystko musi być doskonałe, by mogło być piękne.',evening:'Zachowaj w sobie choć jeden ciepły obraz tego dnia. Czasem właśnie z takich chwil składa się dom.',questionMorning:'Co dziś pomoże mi naprawdę poczuć bliskość?',questionEvening:'Jaki moment dzisiejszego dnia chcę zapamiętać?'},
+  '12-26':{title:'✨ ŚWIĄTECZNY CZAS',morning:'Daj sobie prawo do wolniejszego rytmu. Niech ten dzień będzie przestrzenią na odpoczynek i bycie razem.',evening:'Niech zostanie z Tobą to, co było dobre — nawet jeśli święta nie wyglądały tak, jak sobie wyobrażałeś.',questionMorning:'Czego potrzebuję dziś bardziej: rozmowy, ciszy czy odpoczynku?',questionEvening:'Co dobrego chcę zachować z tych świątecznych chwil?'}
+ };
+ const weekdayThemes=[
+  {title:'NIEDZIELA',morning:'Niech niedziela przypomni Ci, że życie to nie tylko obowiązki. Jest też miejscem na bliskość, oddech i zwyczajne bycie.',evening:'Kończy się niedziela. Nie musisz jeszcze układać całego nadchodzącego tygodnia. Wystarczy, że dasz sobie chwilę spokoju.',questionMorning:'Co dziś pozwoli mi naprawdę odpocząć?',questionEvening:'Co chcę zabrać z tej niedzieli do kolejnego tygodnia?'},
+  {title:'PONIEDZIAŁEK',morning:'Nie zaczynaj tygodnia od presji, że wszystko musi się udać. Zacznij od jednego spokojnego kroku.',evening:'Pierwszy dzień tygodnia jest już za Tobą. Zauważ swój wysiłek, nawet jeśli nie wszystko poszło zgodnie z planem.',questionMorning:'Jaki jeden mały krok nada dziś dobry kierunek całemu tygodniowi?',questionEvening:'Co dziś zrobiłem, choć wymagało to ode mnie wysiłku?'},
+  {title:'WTOREK',morning:'Nie wszystko musi wydarzyć się od razu. Daj swoim sprawom czas, a sobie cierpliwość.',evening:'Nie oceniaj postępów wyłącznie po tym, co widać. Czasem najważniejsze zmiany dojrzewają po cichu.',questionMorning:'W czym mogę dziś zaufać procesowi, zamiast przyspieszać?',questionEvening:'Gdzie dostrzegam dziś choćby najmniejszy postęp?'},
+  {title:'ŚRODA',morning:'Jesteś w połowie tygodnia. Zatrzymaj się i sprawdź, czy tempo, które sobie narzucasz, nadal Ci służy.',evening:'Połowa tygodnia za Tobą. Możesz skorygować kierunek bez wyrzutów sumienia.',questionMorning:'Czego potrzebuję, żeby przejść przez ten tydzień w zgodzie ze sobą?',questionEvening:'Co warto uprościć lub odpuścić w pozostałej części tygodnia?'},
+  {title:'CZWARTEK',morning:'Nie czekaj z dobrym słowem, wdzięcznością ani czułością na idealny moment. Dzisiejszy dzień też jest dobry.',evening:'Pomyśl o tym, co dziś było ważne, choć może nie trafi do żadnego kalendarza.',questionMorning:'Komu mogę dziś podarować chwilę prawdziwej uwagi?',questionEvening:'Jaki drobny gest miał dziś dla mnie znaczenie?'},
+  {title:'PIĄTEK',morning:'Piątek niesie obietnicę oddechu. Nie musisz kończyć wszystkiego — możesz zauważyć, ile już za Tobą.',evening:'Tydzień powoli zwalnia. Odłóż na chwilę listę zadań i pozwól sobie poczuć, że jesteś czymś więcej niż swoją pracą.',questionMorning:'Co chcę dziś domknąć, a co mogę spokojnie zostawić na później?',questionEvening:'Za co chcę sobie podziękować po tym tygodniu?'},
+  {title:'SOBOTA',morning:'Sobota może mieć własne tempo. Niech będzie w niej miejsce na to, co karmi Twoją duszę, nie tylko wypełnia czas.',evening:'Nie mierz soboty tym, ile udało się zrobić. Może jej największą wartością było to, że na chwilę zwolniłeś.',questionMorning:'Na co mam dziś ochotę, jeśli na chwilę odłożę oczekiwania innych?',questionEvening:'Kiedy dziś poczułem prawdziwą lekkość?'}
+ ];
+ const seasonThemes=[
+  {start:'03-01',end:'05-31',title:'WIOSNA',morning:'Wiosna przypomina, że odradzanie się nie musi być głośne. Nawet mały pąk potrzebuje czasu.',evening:'Pozwól sobie dojrzewać we własnym tempie. Nie wszystko, co nowe, musi być już widoczne.',questionMorning:'Co chciałbym w sobie tej wiosny pielęgnować?',questionEvening:'Jaki mały znak zmiany zauważyłem dziś w sobie lub wokół siebie?'},
+  {start:'06-01',end:'08-31',title:'LATO',morning:'Lato zaprasza do obecności. Nie przegap ciepła chwili, czekając na coś większego.',evening:'Zachowaj w pamięci choć jeden promień tego dnia — chwilę, zapach, rozmowę lub uśmiech.',questionMorning:'Co sprawia, że czuję, iż naprawdę żyję?',questionEvening:'Jaki moment dzisiejszego dnia chciałbym zatrzymać na dłużej?'},
+  {start:'09-01',end:'11-30',title:'JESIEŃ',morning:'Jesień uczy, że można coś puścić, nie tracąc siebie. Nie każda zmiana jest stratą.',evening:'Nie bój się ciszy i porządkowania. Czasem właśnie wtedy widać, co naprawdę jest ważne.',questionMorning:'Z czego mogę zrezygnować, żeby zrobić miejsce na to, co ważne?',questionEvening:'Co życie zaprasza mnie teraz, bym odpuścił?'},
+  {start:'12-01',end:'02-29',title:'ZIMA',morning:'Zima nie jest pustką. To czas odpoczynku, zbierania sił i cichego przygotowania do nowego.',evening:'Nie wymagaj od siebie nieustannego rozkwitu. Są chwile, w których wystarczy odpocząć i przetrwać łagodnie.',questionMorning:'Gdzie potrzebuję dziś więcej ciepła i troski?',questionEvening:'Czy pozwoliłem sobie dziś zwolnić i odpocząć?'}
+ ];
+ function getSeason(monthDay){return seasonThemes.find(x=>x.start<=monthDay&&monthDay<=x.end)||seasonThemes[3];}
+ // Wyznaczanie Wielkanocy według kalendarza gregoriańskiego (algorytm Meeusa/Jonesa/Butchera).
+ function easterSunday(year){
+  const a=year%19,b=Math.floor(year/100),c=year%100,d=Math.floor(b/4),e=b%4;
+  const f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30;
+  const i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451);
+  const month=Math.floor((h+l-7*m+114)/31),day=((h+l-7*m+114)%31)+1;
+  return new Date(Date.UTC(year,month-1,day));
+ }
+ function shiftDate(date,days){return new Date(date.getTime()+days*86400000);}
+ function isoDate(date){return date.toISOString().slice(0,10);}
+ function getMovableSpecial(iso){
+  const year=Number(iso.slice(0,4)),easter=easterSunday(year);
+  const entries=[
+   [-7,{title:'🌿 NIEDZIELA PALMOWA',morning:'Niedziela Palmowa przypomina o nadziei, która potrafi wejść w codzienność po cichu. Zatrzymaj się przy tym, co naprawdę ważne.',evening:'Za nami dzień symbolicznego początku Wielkiego Tygodnia. Niech wieczór przyniesie ciszę i miejsce na refleksję.',questionMorning:'Co chciałbym w nadchodzącym tygodniu przeżyć bardziej świadomie?',questionEvening:'Co dziś pomogło mi zbliżyć się do tego, co ważne?'}],
+   [-2,{title:'🕯️ WIELKI PIĄTEK',morning:'Wielki Piątek zaprasza do ciszy, zadumy i pamięci o miłości, która potrafi wiele unieść. Daj sobie przestrzeń na własne myśli.',evening:'Nie każda odpowiedź przychodzi w słowach. Czasem wystarczy być przez chwilę w ciszy i pozwolić sercu odpocząć.',questionMorning:'Co dziś wymaga ode mnie uważności, pokory lub współczucia?',questionEvening:'Jaką myśl chcę dziś pozostawić w ciszy?'}],
+   [-1,{title:'🤍 WIELKA SOBOTA',morning:'Wielka Sobota jest przestrzenią pomiędzy oczekiwaniem a nadzieją. Nie wszystko musi być już jasne.',evening:'W ciszy tej soboty może dojrzewać nadzieja. Pozwól sobie nie przyspieszać tego, co potrzebuje czasu.',questionMorning:'Na jaką dobrą zmianę czekam z cierpliwością?',questionEvening:'Gdzie mimo niepewności potrafię jeszcze dostrzec nadzieję?'}],
+   [0,{title:'🌷 WIELKANOC',morning:'Niech Wielkanoc przyniesie odrodzenie nadziei, światło i bliskość. Nawet po trudnym czasie może pojawić się nowy początek.',evening:'Niech zostanie z Tobą choć odrobina dzisiejszego światła. Nadzieja często zaczyna się od małych chwil.',questionMorning:'Co chciałbym dziś odnowić w sobie — nadzieję, relację czy odwagę?',questionEvening:'Jaki znak dobra lub odrodzenia zauważyłem dziś wokół siebie?'}],
+   [1,{title:'🌼 PONIEDZIAŁEK WIELKANOCNY',morning:'Niech świąteczna radość zostanie z Tobą także w zwyczajnych gestach. Dziś jest miejsce na lekkość, życzliwość i bliskość.',evening:'Świąteczny poniedziałek dobiega końca. Zachowaj w sobie to, co przyniosło uśmiech i poczucie wspólnoty.',questionMorning:'Jak mogę podzielić się dziś dobrem bez wielkich słów?',questionEvening:'Co dobrego chcę przenieść z tych świąt do codzienności?'}],
+   [49,{title:'🕊️ ZESŁANIE DUCHA ŚWIĘTEGO',morning:'Niech dzisiejszy dzień będzie przypomnieniem o odwadze, natchnieniu i sile, która pomaga odnaleźć właściwe słowa.',evening:'Zatrzymaj się przy tym, co dziś poruszyło Twoje serce. Czasem właśnie tam zaczyna się nowa droga.',questionMorning:'Jakiej odwagi lub inspiracji najbardziej dziś potrzebuję?',questionEvening:'Co dziś dodało mi siły albo pomogło spojrzeć inaczej?'}],
+   [60,{title:'🌿 BOŻE CIAŁO',morning:'Boże Ciało zaprasza do zatrzymania i uważności. Niech dzisiejszy dzień przypomni Ci o wartościach, które prowadzisz w sercu.',evening:'Po dniu pełnym symboli i spotkań znajdź chwilę na ciszę. Wróć myślą do tego, co daje Ci poczucie sensu.',questionMorning:'Co jest dla mnie drogowskazem, kiedy robi się trudno?',questionEvening:'Za jaką obecność, wspólnotę lub chwilę jestem dziś wdzięczny?'}]
+  ];
+  for(const [offset,content] of entries){if(isoDate(shiftDate(easter,offset))===iso)return content;}
+  return null;
+ }
  let lastKey='';
  function setImage(photo,caption){
   if(dailyPhoto.dataset.currentPhoto===photo.src)return;
@@ -1586,25 +1667,36 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   if(key===lastKey)return;
   lastKey=key;
   const day=dayNumber(iso);
+  const monthDay=iso.slice(5);
+  const dateSpecial=monthDay==='12-31'?{title:'✨ OSTATNI DZIEŃ ROKU',morning:'To ostatni dzień roku. Zanim pomyślisz o tym, co przed Tobą, zauważ, jak wiele już przeszedłeś. Nie wszystko było łatwe, ale jesteś tutaj.',evening:'Rok powoli zamyka swoje drzwi. Nie musisz zabierać ze sobą wszystkiego. Podziękuj sobie za drogę, którą udało Ci się przejść, i zostaw miejsce na nowy początek.',questionMorning:'Co ten rok mnie nauczył, co zabrał, a co mimo wszystko pozostawił w moim sercu?',questionEvening:'Co chcę zostawić w mijającym roku, a co zabrać ze sobą dalej?'}:(specialDays[monthDay]||getMovableSpecial(iso));
+  const weekday=weekdayThemes[new Date(iso+'T12:00:00Z').getUTCDay()];
+  const season=getSeason(monthDay);
+  const dailyFallback={title:weekday.title+' • '+season.title,morning:season.morning+' '+weekday.morning,evening:season.evening+' '+weekday.evening,questionMorning:weekday.questionMorning,questionEvening:weekday.questionEvening};
+  const special=dateSpecial||dailyFallback;
   if(evening){
    if(dailyLabel)dailyLabel.textContent='🌙 REFLEKSJA WIECZORNA';
    quoteEl.textContent=eveningQuotes[((day%eveningQuotes.length)+eveningQuotes.length)%eveningQuotes.length];
    if(reflectionEl)reflectionEl.hidden=false;
    if(reflectionQuote)reflectionQuote.textContent=reflections[((day%reflections.length)+reflections.length)%reflections.length];
    if(reflectionCaption)reflectionCaption.textContent='Zatrzymaj się na chwilę. Nie musisz dziś znać wszystkich odpowiedzi.';
-   if(reflectionEyebrow)reflectionEyebrow.textContent='🌙 REFLEKSJA NA WIECZÓR';
+   if(reflectionEyebrow)reflectionEyebrow.textContent='🌙 PYTANIE NA DOBRANOC';
    if(modeEl)modeEl.textContent='WIECZORNA REFLEKSJA';
    const photo=eveningPhotos[((day%eveningPhotos.length)+eveningPhotos.length)%eveningPhotos.length];
    setImage(photo,'Fotografia wieczoru • '+dateFmt.format(now)+' • wspólna dla odwiedzających SZEPT');
-   quoteDateEl.textContent='Refleksja na dziś • '+dateFmt.format(now);
+   if(special){if(dailyLabel)dailyLabel.textContent=special.title;quoteEl.textContent=special.evening;if(reflectionQuote)reflectionQuote.textContent=special.questionEvening;if(reflectionEyebrow)reflectionEyebrow.textContent='🌙 REFLEKSJA NA TEN DZIEŃ';if(reflectionCaption)reflectionCaption.textContent=dateSpecial?'Dziś SZEPT zatrzymuje się przy wyjątkowej dacie.':'Refleksja dopasowana do dnia tygodnia i pory roku.';}
+   quoteDateEl.textContent=(special?special.title+' • ':'Refleksja na dziś • ')+dateFmt.format(now);
   }else{
-   if(dailyLabel)dailyLabel.textContent='🪶 SZEPT DNIA';
+   if(dailyLabel)dailyLabel.textContent='☀️ SZEPT PORANKA';
    quoteEl.textContent=morningQuotes[((day%morningQuotes.length)+morningQuotes.length)%morningQuotes.length];
-   if(reflectionEl)reflectionEl.hidden=true;
+   if(reflectionEl)reflectionEl.hidden=false;
+   if(reflectionQuote)reflectionQuote.textContent=morningReflections[((day%morningReflections.length)+morningReflections.length)%morningReflections.length];
+   if(reflectionCaption)reflectionCaption.textContent='Zacznij dzień od chwili dla siebie. Nie musisz mieć dziś wszystkich odpowiedzi.';
+   if(reflectionEyebrow)reflectionEyebrow.textContent='🌅 PYTANIE NA DOBRY POCZĄTEK';
    if(modeEl)modeEl.textContent='PORANNY SZEPT';
    const photo=morningPhotos[((day%morningPhotos.length)+morningPhotos.length)%morningPhotos.length];
    setImage(photo,'Fotografia poranka • '+dateFmt.format(now)+' • wspólna dla odwiedzających SZEPT');
-   quoteDateEl.textContent='Szept dnia • '+dateFmt.format(now);
+   if(special){if(dailyLabel)dailyLabel.textContent=special.title;quoteEl.textContent=special.morning;if(reflectionQuote)reflectionQuote.textContent=special.questionMorning;if(reflectionEyebrow)reflectionEyebrow.textContent='🌅 REFLEKSJA NA TEN DZIEŃ';if(reflectionCaption)reflectionCaption.textContent=dateSpecial?'Dziś SZEPT zatrzymuje się przy wyjątkowej dacie.':'Refleksja dopasowana do dnia tygodnia i pory roku.';}
+   quoteDateEl.textContent=(special?special.title+' • ':'Szept dnia • ')+dateFmt.format(now);
   }
   quoteEl.style.animation='none';void quoteEl.offsetWidth;quoteEl.style.animation='';
  }
