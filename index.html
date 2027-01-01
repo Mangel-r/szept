@@ -6,7 +6,7 @@
 <meta content="width=device-width, initial-scale=1" name="viewport"/>
 <meta content="#f5f1e9" name="theme-color"/>
 <link href="./manifest.webmanifest" rel="manifest"/>
-<link href="./icons/icon-192.png" rel="icon" sizes="192x192" type="image/png"/>
+<link href="./szept-favicon.svg" rel="icon" type="image/svg+xml"/>
 <link href="./icons/icon-192.png" rel="apple-touch-icon"/>
 <title>SZEPT — Przystań dla słów i emocji</title>
 <meta content="SZEPT — miejsce dla miłośników poezji. Czytaj wiersze o miłości, tęsknocie i emocjach, publikuj własną twórczość i odkrywaj słowa innych autorów." name="description"/>
@@ -665,7 +665,7 @@ footer{background:#ede8df!important;color:#6e675b!important;border-top:1px solid
 <button class="navbtn" data-page="library">Czytelnia</button>
 <button class="navbtn" data-page="write">Napisz</button>
 <button class="navbtn" data-page="profile">Mój profil</button>
-<button class="navbtn" type="button" id="szeptLoginNav" onclick="showPage('profile','konto-uzytkownika')">Zaloguj się</button>
+<button class="navbtn" type="button" id="szeptLoginNav" data-page="profile" onclick="try{if(typeof showPage==='function'){showPage('profile','konto-uzytkownika');}else{document.querySelectorAll('.page').forEach(function(p){p.classList.toggle('active',p.id==='profile');});var a=document.getElementById('konto-uzytkownika');if(a)a.scrollIntoView({behavior:'smooth',block:'start'});}}catch(e){var a=document.getElementById('konto-uzytkownika');if(a)a.scrollIntoView({behavior:'smooth',block:'start'});}">Zaloguj się</button>
 <a class="navbtn" href="./szept-na-dzis.html">Szept na dziś</a>
 <a class="navbtn blog-link" href="./miedzy-slowami.html">Między słowami</a>
 <button class="navbtn" data-page="pokoj-szeptow">Pokój Szeptów</button>
@@ -856,7 +856,7 @@ function escapeHTML(s=''){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','
 function toast(msg){let t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');setTimeout(()=>t.classList.remove('show'),2400)}
 function jumpToSzeptSection(id){const target=document.getElementById(id);if(!target)return;target.focus({preventScroll:true});const header=document.querySelector('header');const offset=header?header.getBoundingClientRect().bottom:0;window.scrollTo({top:Math.max(0,window.scrollY+target.getBoundingClientRect().top-offset-16),behavior:'smooth'});}
 function showPage(id,target){if(id==='saved'){id='profile';target='savedSection';}if(id==='moderation'&&!szeptCzyAdmin){toast('Panel dostępny tylko dla administratora.');return;}if(id==='moderation')pokazOczekujaceWiersze();document.querySelectorAll('.page').forEach(p=>p.classList.toggle('active',p.id===id));document.querySelectorAll('.navbtn').forEach(b=>b.classList.toggle('active',b.dataset.page===id));if(id==='pokoj-szeptow')odswiezPokojSzeptow();if(id==='muzyczny-pokoj' && window.odswiezMuzycznyPokoj)window.odswiezMuzycznyPokoj();if(id==='library'){renderLibrary();window.szeptLibraryRefresh=refreshSharedPoems();}if(id==='profile'){renderProfile();renderSaved();loadMyPublishedPoems();refreshAccount();window.szeptRefreshFollowed?.();}if(id==='bottle'){renderBottleSelect();window.szeptBottleRefresh=Promise.all([loadReceivedBottles(),loadSentBottles()]);}if(target){jumpToSzeptSection(target);}else{window.scrollTo({top:0,behavior:'smooth'});}}
-document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>showPage(b.dataset.page)));
+document.querySelectorAll('.navbtn').forEach(b=>b.addEventListener('click',()=>b.id==='szeptLoginNav'?showPage('profile','konto-uzytkownika'):showPage(b.dataset.page)));
 function poemCard(p){
  const own=!!p.local, saved=savedIds().includes(p.id);
  const emotion=String(p.emotion||'').trim();
