@@ -493,6 +493,22 @@ a.blog-hero-link:hover{background:#e5c98a16}
 @media(max-width:600px){#home .szept-hero-wrap{height:570px;min-height:0;border-radius:0 0 18px 18px}#home .szept-hero-photo{object-position:44% center}#home .szept-hero-content{padding:24px 14px}#home .szept-hero-content h1{font-size:clamp(29px,8vw,43px)}#home .szept-hero-ornament{margin:12px 0 25px}#home .szept-hero-actions{gap:12px;max-width:290px}#home .szept-hero-actions button,#home .szept-hero-actions a{width:126px;min-height:94px;font-size:14px}}
 </style>
 
+
+<style id="szept-landscape-refresh">
+.szept-hero-wrap{position:relative;overflow:hidden}
+.szept-hero-photo{transition:opacity .65s ease,transform 7s ease}
+.szept-hero-photo.is-fading{opacity:.18;transform:scale(1.025)}
+.szept-hero-arrow{position:absolute;z-index:4;top:50%;transform:translateY(-50%);width:42px;height:42px;border:1px solid #fff8;border-radius:50%;background:#07152a88;color:#fff;font-size:30px;line-height:1;cursor:pointer;backdrop-filter:blur(8px)}
+.szept-hero-prev{left:18px}.szept-hero-next{right:18px}
+.szept-hero-dots{position:absolute;z-index:5;left:50%;bottom:16px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 12px;border:1px solid #ffffff44;border-radius:30px;background:#07152a66;backdrop-filter:blur(8px)}
+.szept-hero-dots button{width:7px;height:7px;padding:0;border:0;border-radius:50%;background:#ffffff88;cursor:pointer}
+.szept-hero-dots button.active{width:20px;border-radius:8px;background:#f1d28d}
+.szept-daily-photo{transition:opacity .45s ease,transform .45s ease}
+.szept-daily-photo.is-changing{opacity:.2;transform:scale(1.012)}
+@media(max-width:600px){.szept-hero-arrow{width:34px;height:34px;font-size:24px}.szept-hero-prev{left:9px}.szept-hero-next{right:9px}.szept-hero-dots{bottom:9px}}
+@media(prefers-reduced-motion:reduce){.szept-hero-photo,.szept-daily-photo{transition:none}}
+</style>
+
 </head>
 <body>
 <header>
@@ -558,7 +574,12 @@ a.blog-hero-link:hover{background:#e5c98a16}
 
  <section id="home" class="page active">
   <div class="szept-hero-wrap">
-   <img class="szept-hero-photo" src="./szept-krajobraz-glowny.jpg" alt="Górska dolina o świcie, drewniana ławka pod drzewem i ścieżka przez kwitnącą łąkę" fetchpriority="high">
+   <img class="szept-hero-photo" id="szeptHeroPhoto" src="./krajobraz-04.jpg" alt="Kwitnąca górska łąka o poranku" fetchpriority="high">
+   <button class="szept-hero-arrow szept-hero-prev" type="button" aria-label="Poprzedni krajobraz">‹</button>
+   <button class="szept-hero-arrow szept-hero-next" type="button" aria-label="Następny krajobraz">›</button>
+   <div class="szept-hero-dots" id="szeptHeroDots" aria-label="Wybierz krajobraz">
+    <button type="button" aria-label="Krajobraz 1" class="active"></button><button type="button" aria-label="Krajobraz 2"></button><button type="button" aria-label="Krajobraz 3"></button><button type="button" aria-label="Krajobraz 4"></button><button type="button" aria-label="Krajobraz 5"></button><button type="button" aria-label="Krajobraz 6"></button><button type="button" aria-label="Krajobraz 7"></button><button type="button" aria-label="Krajobraz 8"></button><button type="button" aria-label="Krajobraz 9"></button>
+   </div>
    <div class="szept-hero-shade" aria-hidden="true"></div>
    <div class="szept-hero-content">
     <h1>Czytaj <span>•</span> Pisz <span>•</span> Poczuj</h1>
@@ -582,7 +603,7 @@ a.blog-hero-link:hover{background:#e5c98a16}
     <div class="szept-daily-quote-date" id="szeptDailyQuoteDate"></div>
    </div>
    <figure class="szept-daily-photo-wrap">
-    <img id="szeptDailyPhoto" class="szept-daily-photo" src="./szept-zachod.jpg" alt="Butelka z listem na morskim brzegu o zachodzie słońca" loading="eager">
+    <img id="szeptDailyPhoto" class="szept-daily-photo" src="./krajobraz-01.jpg" alt="Butelka z listem na morskim brzegu o zachodzie słońca" loading="eager">
     <figcaption id="szeptDailyPhotoCaption">Obraz dnia — wspólny dla wszystkich odwiedzających SZEPT</figcaption>
    </figure>
    <div id="szeptDailyMode" class="szept-daily-mode" aria-live="polite">PORANNY SZEPT</div>
@@ -1596,29 +1617,18 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   'Co już mam, a czego czasem nie dostrzegam, bo zbyt mocno patrzę na to, czego mi brakuje?',
  ];
  const morningPhotos=[
-  {src:'./poranek-01.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-02.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-03.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-04.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-05.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-06.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-07.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-08.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-09.jpg',alt:'Spokojny morski krajobraz o poranku'},
-  {src:'./poranek-10.jpg',alt:'Spokojny morski krajobraz o poranku'}
- ];;
+  {src:'./krajobraz-01.jpg',alt:'Świt nad spokojnym jeziorem — nowy początek i nadzieja'},
+  {src:'./krajobraz-03.jpg',alt:'Leśna ścieżka w promieniach słońca — spokój i rozwój'},
+  {src:'./krajobraz-04.jpg',alt:'Kwitnąca górska łąka o poranku — wdzięczność i światło'},
+  {src:'./krajobraz-09.jpg',alt:'Zielona dolina i spokojna rzeka — równowaga i oddech'},
+  {src:'./krajobraz-06.jpg',alt:'Zimowy las o świcie — cisza i wytrwałość'}
+ ];
  const eveningPhotos=[
-  {src:'./wieczor-01.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-02.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-03.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-04.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-05.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-06.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-07.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-08.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-09.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'},
-  {src:'./wieczor-10.jpg',alt:'Nastrojowy morski krajobraz o zmierzchu'}
- ];;
+  {src:'./krajobraz-02.jpg',alt:'Morze o zmierzchu — ukojenie i odpuszczenie'},
+  {src:'./krajobraz-05.jpg',alt:'Jesienny park w ciepłym świetle — wspomnienia i refleksja'},
+  {src:'./krajobraz-07.jpg',alt:'Góry pod rozgwieżdżonym niebem — cisza i odpoczynek'},
+  {src:'./krajobraz-08.jpg',alt:'Zachód słońca nad jeziorem — wdzięczność i spokój'}
+ ];
  const dayNumber=iso=>{const parts=iso.split('-').map(Number);return Math.floor(Date.UTC(parts[0],parts[1]-1,parts[2])/86400000);};
  // Refleksje przypisane do konkretnych dat. Działają automatycznie według czasu polskiego.
  const specialDays={
@@ -1728,6 +1738,48 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
  window.setInterval(update,1000);
 })();
 </script>
+
+<script id="szept-landscape-slideshow">
+(function(){
+ const img=document.getElementById('szeptHeroPhoto');
+ const dotsWrap=document.getElementById('szeptHeroDots');
+ if(!img||!dotsWrap)return;
+ const slides=[
+  ['./krajobraz-01.jpg','Świt nad spokojnym jeziorem'],
+  ['./krajobraz-02.jpg','Morze o zmierzchu'],
+  ['./krajobraz-03.jpg','Leśna ścieżka w promieniach słońca'],
+  ['./krajobraz-04.jpg','Kwitnąca górska łąka o poranku'],
+  ['./krajobraz-05.jpg','Jesienny park w ciepłym świetle'],
+  ['./krajobraz-06.jpg','Zimowy las o świcie'],
+  ['./krajobraz-07.jpg','Góry pod rozgwieżdżonym niebem'],
+  ['./krajobraz-08.jpg','Zachód słońca nad jeziorem'],
+  ['./krajobraz-09.jpg','Zielona dolina i spokojna rzeka']
+ ];
+ const dots=[...dotsWrap.querySelectorAll('button')];
+ let index=3, timer=null;
+ function show(next){
+  index=(next+slides.length)%slides.length;
+  const [src,alt]=slides[index];
+  img.classList.add('is-fading');
+  const preload=new Image();
+  preload.onload=()=>{img.src=src;img.alt=alt;img.classList.remove('is-fading');};
+  preload.onerror=()=>img.classList.remove('is-fading');
+  preload.src=src;
+  dots.forEach((dot,i)=>{dot.classList.toggle('active',i===index);dot.setAttribute('aria-current',i===index?'true':'false');});
+ }
+ function restart(){if(timer)clearInterval(timer);timer=setInterval(()=>show(index+1),6500);}
+ document.querySelector('.szept-hero-prev')?.addEventListener('click',()=>{show(index-1);restart();});
+ document.querySelector('.szept-hero-next')?.addEventListener('click',()=>{show(index+1);restart();});
+ dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart();}));
+ const hero=document.querySelector('.szept-hero-wrap');
+ hero?.addEventListener('mouseenter',()=>{if(timer)clearInterval(timer);});
+ hero?.addEventListener('mouseleave',restart);
+ hero?.addEventListener('focusin',()=>{if(timer)clearInterval(timer);});
+ hero?.addEventListener('focusout',restart);
+ show(index);restart();
+})();
+</script>
+
 </body>
 </html>
 <!-- Panel moderacji SZEPT -->
