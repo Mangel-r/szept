@@ -550,6 +550,27 @@ footer{background:#f1e9dd!important;border-top:1px solid #dfd2c0!important;color
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
 </style>
 
+
+<style id="szept-final-photo-sketch-direction">
+/* SZEPT: jasny, nowoczesny pejzaż z naturalnym przejściem fotografii w szkic. */
+#home .szept-hero-wrap{background:#f7f1e7!important;border:1px solid #e8dfd1!important;box-shadow:0 14px 34px rgba(48,39,26,.08)!important}
+#home .szept-hero-photo{object-fit:cover!important;object-position:center 50%!important;filter:saturate(.96) contrast(.98)!important}
+#home .szept-hero-shade{background:linear-gradient(180deg,rgba(255,250,242,.04),rgba(255,250,242,.02) 42%,rgba(255,250,242,.18))!important}
+#home .szept-hero-content{color:#203754!important;text-shadow:0 1px 8px rgba(255,250,242,.8)!important}
+#home .szept-hero-content h1{color:#203754!important;text-shadow:0 1px 12px rgba(255,250,242,.9)!important}
+#home .szept-hero-content h1 span{color:#a87519!important}
+#home .szept-hero-actions button,#home .szept-hero-actions a{background:rgba(255,250,242,.76)!important;border:1px solid rgba(42,61,83,.36)!important;color:#203754!important;box-shadow:0 5px 18px rgba(48,39,26,.10)!important;backdrop-filter:blur(9px)!important}
+#home .szept-hero-actions button span,#home .szept-hero-actions a span{color:#8a681f!important}
+#home .szept-hero-arrow{background:rgba(255,250,242,.82)!important;color:#203754!important;border-color:#fff!important;box-shadow:0 4px 14px rgba(48,39,26,.12)!important}
+#home .szept-hero-dots{background:rgba(255,250,242,.68)!important}
+@media(max-width:600px){#home .szept-hero-wrap{height:430px!important;min-height:0!important}#home .szept-hero-photo{object-position:48% center!important}}
+/* Zachowujemy oryginalną grafikę okładki Księgi Szeptów, zmieniamy wyłącznie oprawę banera. */
+#home a[href="./szept-na-dzis.html"]{background:linear-gradient(120deg,#fffdf8,#f1e8da)!important;border-color:#dfd1bd!important;color:#203754!important;box-shadow:0 10px 26px rgba(48,39,26,.07)!important}
+#home a[href="./szept-na-dzis.html"] strong{color:#203754!important}
+#home a[href="./szept-na-dzis.html"] span{color:#647188!important}
+#home a[href="./szept-na-dzis.html"] span:first-child,#home a[href="./szept-na-dzis.html"] span:last-child{color:#98701e!important}
+</style>
+
 </head>
 <body>
 <header>
@@ -615,11 +636,11 @@ footer{background:#f1e9dd!important;border-top:1px solid #dfd2c0!important;color
 
  <section id="home" class="page active">
   <div class="szept-hero-wrap">
-   <img class="szept-hero-photo" id="szeptHeroPhoto" src="./krajobraz-04.jpg" alt="Kwitnąca górska łąka o poranku" fetchpriority="high">
+   <img class="szept-hero-photo" id="szeptHeroPhoto" src="./szept-baner-naturalny.png" alt="Poranny pejzaż jeziora i łąki płynnie przechodzący w delikatny szkic" fetchpriority="high">
    <button class="szept-hero-arrow szept-hero-prev" type="button" aria-label="Poprzedni krajobraz">‹</button>
    <button class="szept-hero-arrow szept-hero-next" type="button" aria-label="Następny krajobraz">›</button>
    <div class="szept-hero-dots" id="szeptHeroDots" aria-label="Wybierz krajobraz">
-    <button type="button" aria-label="Krajobraz 1" class="active"></button><button type="button" aria-label="Krajobraz 2"></button><button type="button" aria-label="Krajobraz 3"></button><button type="button" aria-label="Krajobraz 4"></button><button type="button" aria-label="Krajobraz 5"></button><button type="button" aria-label="Krajobraz 6"></button><button type="button" aria-label="Krajobraz 7"></button><button type="button" aria-label="Krajobraz 8"></button><button type="button" aria-label="Krajobraz 9"></button>
+    <button type="button" aria-label="Krajobraz 1" class="active"></button><button type="button" aria-label="Krajobraz 2"></button><button type="button" aria-label="Krajobraz 3"></button><button type="button" aria-label="Krajobraz 4"></button><button type="button" aria-label="Krajobraz 5"></button><button type="button" aria-label="Krajobraz 6"></button><button type="button" aria-label="Krajobraz 7"></button><button type="button" aria-label="Krajobraz 8"></button><button type="button" aria-label="Krajobraz 9"></button><button type="button" aria-label="Krajobraz 10"></button>
    </div>
    <div class="szept-hero-shade" aria-hidden="true"></div>
    <div class="szept-hero-content">
@@ -1786,7 +1807,8 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
  const dotsWrap=document.getElementById('szeptHeroDots');
  if(!img||!dotsWrap)return;
  const slides=[
-  ['./krajobraz-01.jpg','Wiosenny świt nad jeziorem'],
+  ['./szept-baner-naturalny.png','Poranny pejzaż przechodzący w delikatny szkic'],
+   ['./krajobraz-01.jpg','Wiosenny świt nad jeziorem'],
   ['./krajobraz-02.jpg','Ciepłe światło poranka'],
   ['./krajobraz-03.jpg','Zielona dolina i lekki poranek'],
   ['./krajobraz-04.jpg','Słońce nad spokojną wodą'],
