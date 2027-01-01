@@ -559,7 +559,7 @@ a.blog-hero-link:hover{background:#e5c98a16}
  </section>
 
  <section id="home" class="page active">
-  <div class="sea-banner" role="img" aria-label="SZEPT — naturalna fotografia butelki z listem na morskim brzegu o zachodzie słońca"><img alt="" src="./krajobrazy/krajobraz-01.jpg">
+  <div class="sea-banner" role="img" aria-label="SZEPT — naturalna fotografia butelki z listem na morskim brzegu o zachodzie słońca"><img alt="" src="./krajobraz-01.jpg">
    <button class="landscape-arrow landscape-prev" type="button" aria-label="Poprzedni krajobraz">‹</button>
    <button class="landscape-arrow landscape-next" type="button" aria-label="Następny krajobraz">›</button>
    <div class="landscape-dots" id="landscapeDots" aria-label="Wybierz krajobraz"></div>
@@ -1844,7 +1844,7 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
   const [file,alt]=scenes[current];
   const next=new Image();
   next.onload=()=>{photo.src=next.src;photo.alt=alt;photo.style.opacity='1';};
-  next.src='./krajobrazy/'+file;
+  next.src='./'+file;
   [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===current?'true':'false'));
  }
  scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Krajobraz '+(i+1));b.addEventListener('click',()=>{show(i);restart();});dots.appendChild(b);});
