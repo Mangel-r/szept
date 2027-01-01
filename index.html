@@ -380,6 +380,17 @@ a.blog-hero-link:hover{background:#e5c98a16}
 @media(max-width:700px){#home .sea-banner{aspect-ratio:1536 / 570!important;}#home .hero{padding-top:12px;background:linear-gradient(180deg,transparent,#080e1d 46%)!important;}}
 
 #konto-uzytkownika [hidden]{display:none!important}
+
+/* Codziennie inny, spokojny krajobraz SZEPTU */
+#home .sea-banner{position:relative!important;overflow:hidden!important;border-radius:22px 22px 0 0!important;}
+#home .sea-banner img{width:100%!important;height:100%!important;object-fit:cover!important;aspect-ratio:3/1!important;transition:opacity .55s ease;}
+.landscape-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:42px;height:42px;border:1px solid #fff8;border-radius:50%;background:#07132988;color:#fff;font-size:30px;line-height:1;cursor:pointer;backdrop-filter:blur(8px)}
+.landscape-prev{left:16px}.landscape-next{right:16px}
+.landscape-dots{position:absolute;z-index:6;left:50%;bottom:15px;transform:translateX(-50%);display:flex;gap:8px;padding:8px 12px;border-radius:30px;background:#07132966;backdrop-filter:blur(8px)}
+.landscape-dots button{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#ffffff80;cursor:pointer}
+.landscape-dots button[aria-current="true"]{background:#f0d99c;transform:scale(1.35)}
+@media(max-width:700px){#home .sea-banner img{aspect-ratio:3/1!important}.landscape-arrow{width:34px;height:34px;font-size:24px}.landscape-dots{bottom:8px}}
+
 </style>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;display=swap">
 <style>
@@ -548,31 +559,15 @@ a.blog-hero-link:hover{background:#e5c98a16}
  </section>
 
  <section id="home" class="page active">
-  <section class="szept-home-visual" aria-label="Fotograficzna odsłona SZEPTU">
-   <div class="szept-home-slides">
-    <img class="szept-home-slide is-active" src="./szept-nadzieja-poranek.png" alt="Spokojny świt nad mglistym krajobrazem" fetchpriority="high">
-    <img class="szept-home-slide" src="./szept-nowy-poczatek.png" alt="Poranna ścieżka przez jasną, kwitnącą łąkę" loading="lazy">
-    <img class="szept-home-slide" src="./szept-ukojenie-wieczor.png" alt="Nastrojowy wieczorny krajobraz pełen spokoju" loading="lazy">
-   </div>
-   <div class="szept-home-shade"></div>
-   <div class="szept-home-overlay">
-    <div class="szept-home-brand"><span class="szept-home-mark">☾</span><span>SZEPT</span></div>
-    <div class="szept-home-bottom">
-     <p class="szept-home-kicker">PRZYSTAŃ DLA SŁÓW I EMOCJI</p>
-     <div class="szept-home-shortcuts" aria-label="Szybkie przejścia">
-      <button type="button" onclick="showPage('library')"><span aria-hidden="true">⌑</span>Czytelnia</button>
-      <button type="button" onclick="showPage('write')"><span aria-hidden="true">✎</span>Napisz</button>
-      <button type="button" onclick="showPage('bottle')"><span aria-hidden="true">♧</span>Butelka</button>
-      <a href="./miedzy-slowami.html"><span aria-hidden="true">✧</span>Między słowami</a>
-     </div>
-    </div>
-   </div>
-   <button class="szept-home-arrow prev" type="button" aria-label="Poprzednie zdjęcie">‹</button>
-   <button class="szept-home-arrow next" type="button" aria-label="Następne zdjęcie">›</button>
-   <div class="szept-home-dots" aria-label="Wybierz zdjęcie">
-    <button type="button" class="active" aria-label="Zdjęcie 1"></button><button type="button" aria-label="Zdjęcie 2"></button><button type="button" aria-label="Zdjęcie 3"></button>
-   </div>
-  </section>
+  <div class="sea-banner" role="img" aria-label="SZEPT — naturalna fotografia butelki z listem na morskim brzegu o zachodzie słońca"><img alt="" src="./krajobrazy/krajobraz-01.jpg">
+   <button class="landscape-arrow landscape-prev" type="button" aria-label="Poprzedni krajobraz">‹</button>
+   <button class="landscape-arrow landscape-next" type="button" aria-label="Następny krajobraz">›</button>
+   <div class="landscape-dots" id="landscapeDots" aria-label="Wybierz krajobraz"></div>
+  </div>
+  <div class="hero">
+   <h1>Na brzegu ciszy<br><em>rodzą się najpiękniejsze słowa.</em></h1>
+   <p class="lead">Czytaj. Pisz. Poczuj.</p>
+   <div class="hero-actions"><button class="soft" onclick="showPage('profile','konto-uzytkownika')">Moje konto / Zaloguj się</button><button class="primary" onclick="showPage('library')">Odkryj poezję</button><button class="ghost" onclick="showPage('write')">Napisz swój wiersz</button><a class="ghost blog-hero-link" href="./miedzy-slowami.html">✦ Między słowami — blog</a></div>
   </div>
 
   <section class="szept-daily-ritual" aria-label="Codzienny rytuał SZEPTU">
@@ -1348,29 +1343,6 @@ if ('serviceWorker' in navigator) {
 </style>
 <style>
 .poem-card .card-actions .szept-like{display:inline-flex;align-items:center;gap:6px;color:#a52d46!important;border-color:#b96b78!important}.szept-like svg{fill:none;stroke:currentColor;stroke-width:1.8}.szept-like.liked svg{fill:currentColor}.szept-like:disabled{opacity:.8;cursor:default}
-
-/* SZEPT — minimalistyczna, fotograficzna strona główna */
-.szept-home-visual{position:relative;isolation:isolate;width:100%;height:clamp(390px,56vw,650px);min-height:390px;margin:12px 0 30px;border-radius:22px;overflow:hidden;background:#101827;box-shadow:0 22px 65px #02061166}
-.szept-home-slides,.szept-home-slide,.szept-home-shade{position:absolute;inset:0;width:100%;height:100%}
-.szept-home-slide{object-fit:cover;object-position:center 52%;opacity:0;transform:scale(1.035);transition:opacity 1.2s ease,transform 7s ease}
-.szept-home-slide.is-active{opacity:1;transform:scale(1)}
-.szept-home-shade{z-index:1;background:linear-gradient(180deg,#07101a88 0%,transparent 35%,#07101a18 55%,#07101acc 100%),linear-gradient(90deg,#07101a55,transparent 65%)}
-.szept-home-overlay{position:absolute;z-index:2;inset:0;display:flex;flex-direction:column;justify-content:space-between;padding:24px clamp(20px,4vw,48px) 42px;pointer-events:none}
-.szept-home-brand{display:flex;align-items:center;gap:10px;color:#fff;text-shadow:0 2px 12px #0008;font-size:17px;font-weight:650;letter-spacing:4px}
-.szept-home-mark{font-size:25px;color:#f0dfb8}
-.szept-home-bottom{align-self:center;text-align:center;pointer-events:auto}
-.szept-home-kicker{margin:0 0 18px;color:#fff;font-size:10px;letter-spacing:3px;font-weight:650;text-shadow:0 2px 10px #0009}
-.szept-home-shortcuts{display:flex;justify-content:center;align-items:center;gap:clamp(8px,2.4vw,28px);flex-wrap:wrap}
-.szept-home-shortcuts button,.szept-home-shortcuts a{display:flex;min-width:76px;align-items:center;flex-direction:column;gap:6px;padding:10px 13px;border:1px solid #ffffff55;border-radius:16px;background:#08132340;color:#fff;text-decoration:none;font-size:12px;backdrop-filter:blur(8px);transition:background .2s,transform .2s}
-.szept-home-shortcuts button:hover,.szept-home-shortcuts a:hover{background:#ffffff30;transform:translateY(-2px)}
-.szept-home-shortcuts span{font-size:24px;line-height:1;color:#f1dfb8}
-.szept-home-arrow{position:absolute;z-index:3;top:50%;transform:translateY(-50%);width:38px;height:48px;border:0;border-radius:30px;background:#07101a40;color:#fff;font:34px/1 Georgia,serif;cursor:pointer}
-.szept-home-arrow.prev{left:12px}.szept-home-arrow.next{right:12px}
-.szept-home-dots{position:absolute;z-index:3;bottom:15px;left:50%;transform:translateX(-50%);display:flex;gap:7px}
-.szept-home-dots button{width:7px;height:7px;padding:0;border:1px solid #fff;border-radius:50%;background:#ffffff55;cursor:pointer}
-.szept-home-dots button.active{background:#fff;transform:scale(1.25)}
-@media(max-width:640px){.szept-home-visual{height:470px;min-height:0;margin:8px 0 22px;border-radius:16px}.szept-home-overlay{padding:18px 18px 42px}.szept-home-shortcuts{gap:7px}.szept-home-shortcuts button,.szept-home-shortcuts a{min-width:67px;padding:9px 8px;font-size:10px}.szept-home-arrow{width:30px;height:40px;font-size:28px}.szept-home-brand{font-size:15px}}
-@media(prefers-reduced-motion:reduce){.szept-home-slide{transition:none;transform:none}}
 </style>
 <script>
 (function(){
@@ -1849,15 +1821,37 @@ if(img.complete&&img.naturalWidth)start();else img.addEventListener('load',start
 
 <script>
 (()=>{
- const root=document.querySelector('.szept-home-visual'); if(!root)return;
- const slides=[...root.querySelectorAll('.szept-home-slide')],dots=[...root.querySelectorAll('.szept-home-dots button')];
- let active=Math.floor(Date.now()/86400000)%slides.length, timer;
- function show(n){active=(n+slides.length)%slides.length;slides.forEach((el,i)=>el.classList.toggle('is-active',i===active));dots.forEach((el,i)=>el.classList.toggle('active',i===active));}
- root.querySelector('.prev').addEventListener('click',()=>{show(active-1);restart()});
- root.querySelector('.next').addEventListener('click',()=>{show(active+1);restart()});
- dots.forEach((dot,i)=>dot.addEventListener('click',()=>{show(i);restart()}));
- function restart(){clearInterval(timer);timer=setInterval(()=>show(active+1),9000)}
- show(active);restart();
+ const banner=document.querySelector('#home .sea-banner');
+ const photo=banner?.querySelector('img');
+ const dots=document.getElementById('landscapeDots');
+ if(!banner||!photo||!dots)return;
+ const scenes=[
+  ['krajobraz-01.jpg','Spokojne jezioro o świcie — nowy początek'],
+  ['krajobraz-02.jpg','Morze o zmierzchu — ukojenie i oddech'],
+  ['krajobraz-03.jpg','Leśna ścieżka w promieniach słońca — nadzieja'],
+  ['krajobraz-04.jpg','Kwitnąca łąka w górach — wdzięczność i rozwój'],
+  ['krajobraz-05.jpg','Jesienna aleja — wspomnienia i przemijanie'],
+  ['krajobraz-06.jpg','Zimowy las — cisza i odpoczynek'],
+  ['krajobraz-07.jpg','Góry pod gwiazdami — marzenia i refleksja'],
+  ['krajobraz-08.jpg','Zachód słońca nad wodą — spokój'],
+  ['krajobraz-09.jpg','Zielona dolina i strumień — odnowa']
+ ];
+ const start=Math.floor(Date.now()/86400000)%scenes.length;
+ let current=start,timer;
+ function show(index){
+  current=(index+scenes.length)%scenes.length;
+  photo.style.opacity='0.25';
+  const [file,alt]=scenes[current];
+  const next=new Image();
+  next.onload=()=>{photo.src=next.src;photo.alt=alt;photo.style.opacity='1';};
+  next.src='./krajobrazy/'+file;
+  [...dots.children].forEach((b,i)=>b.setAttribute('aria-current',i===current?'true':'false'));
+ }
+ scenes.forEach((s,i)=>{const b=document.createElement('button');b.type='button';b.setAttribute('aria-label','Krajobraz '+(i+1));b.addEventListener('click',()=>{show(i);restart();});dots.appendChild(b);});
+ function restart(){clearInterval(timer);timer=setInterval(()=>show(current+1),12000);}
+ banner.querySelector('.landscape-prev')?.addEventListener('click',()=>{show(current-1);restart();});
+ banner.querySelector('.landscape-next')?.addEventListener('click',()=>{show(current+1);restart();});
+ show(start);restart();
 })();
 </script>
 
